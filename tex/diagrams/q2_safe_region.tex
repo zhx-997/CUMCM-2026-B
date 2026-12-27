@@ -1,0 +1,59 @@
+% The three disks and the admissible arc are drawn to scale.
+\begin{tikzpicture}[drawing]
+  \path[use as bounding box] (0,0) rectangle (432,199);
+  \begin{scope}[shift={(74,107)},x=64pt,y=64pt]
+    \coordinate (S) at (0,0);
+    \coordinate (U) at ({cos(1)},{sin(1)});
+    \coordinate (L) at ({cos(1)},{-sin(1)});
+    \coordinate (P) at (.5,.5);
+    \begin{scope}
+      \clip (U) circle[radius=64pt];
+      \clip (L) circle[radius=64pt];
+      \fill[black!10] (S) circle[radius=64pt];
+    \end{scope}
+    \draw[thin guide] (S) circle[radius=64pt];
+    \draw[thin guide] (U) circle[radius=64pt];
+    \draw[thin guide] (L) circle[radius=64pt];
+    \draw (59:64pt) arc[start angle=59,end angle=-59,radius=64pt];
+    \draw (S) arc[start angle=179,end angle=119,radius=64pt];
+    \draw (S) arc[start angle=181,end angle=241,radius=64pt];
+    \draw[wire] (-1.11,0) -- (2.18,0) node[right] {$a$};
+    \draw[wire] (0,-1.13) -- (0,1.13) node[above] {$b$};
+    \draw[measure] (-68.29519:45.254834pt)
+        arc[start angle=-68.29519,end angle=68.29519,radius=45.254834pt];
+    \draw (S) -- (P);
+    \draw (14pt,0) arc[start angle=0,end angle=45,radius=14pt];
+    \node[detail] at (.34,.14) {$45^\circ$};
+    \fill (U) circle[radius=.88pt] (L) circle[radius=.88pt];
+    \pointmark{S}\pointmark{P}
+    \node[below left] at (S) {$S$};
+    \node[above right=1pt] at (P) {$P$};
+    \node[below right,detail] at (L) {$C_{\pm}$};
+    \draw[thin guide] (.33,-.33) -- (-.35,-.65) -- (-.55,-.65);
+    \node[anchor=east,spec] at (-.47,-.65) {三圆交集};
+    \draw[measure] (.625,-.332) -- (1.08,-.6) -- (1.21,-.6);
+    \node[spec,text=signal] at (1.46,-.6) {候选弧};
+  \end{scope}
+  \begin{scope}[shift={(250,57)},x=153pt,y=153pt]
+    \coordinate (O) at (0,0);
+    \coordinate (D) at (.5,.5);
+    \coordinate (A) at (.6,0);
+    \coordinate (B) at (.9,0);
+    \draw[wire] (-.07,0) -- (1.08,0) node[right] {$x$};
+    \draw[wire] (0,-.08) -- (0,.76) node[above] {$y$};
+    \draw[projection] (0,.5) -- (D) -- (.5,0);
+    \draw[measure] (O) -- (D);
+    \draw (A) -- (D) -- (B);
+    \draw (D) ++(-78.69007:40pt) arc[start angle=-78.69007,end angle=-51.34019,radius=40pt];
+    \node[detail,rotate=45,above=2pt,signal] at (.25,.25) {$707.1\units{m}$};
+    \node[above right=1.4pt] at (D) {$P\,(500,500)$};
+    \node[below left] at (O) {$S$};
+    \node[below=3pt] at (A) {$G_1$};
+    \node[below=3pt] at (B) {$G_2$};
+    \draw[thin guide] (.611,.263) -- (.835,.41) -- (.944,.41);
+    \node[spec] at (.954,.41) {$27.35^\circ$};
+    \pointmark{O}\pointmark{D}\pointmark{A}\pointmark{B}
+  \end{scope}
+  \node[subfig] at (108,7) {(a)\quad 第二站的可选区域};
+  \node[subfig] at (331,7) {(b)\quad 侧向移动后两条示向线的夹角};
+\end{tikzpicture}

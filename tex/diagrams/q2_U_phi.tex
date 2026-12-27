@@ -1,0 +1,43 @@
+% The left plot reproduces the archived polyline. The right panel uses
+% original labels, not extrema inferred from the reduced path.
+\begin{tikzpicture}[drawing]
+  \path[use as bounding box] (0,0) rectangle (432,192);
+  \begin{semilogyaxis}[
+    engineering,anchor=south west,at={(36pt,49pt)},width=174pt,height=115pt,
+    xmin=0,xmax=72,xtick={0,15,30,45,60},
+    ymin=100,ymax=2000000,ytick={100,1000,10000,100000,1000000},
+    minor ytick={},ytick pos=left,xtick pos=bottom,
+    xlabel={移动偏角 $\varphi$（度）},xlabel style={at={(.5,-.15)},anchor=north},
+    ymajorgrids=true,major grid style={black!13,line width=.35pt}]
+    \addplot[black,line width=.86pt,no marks] table[x=phi_deg,y=U_m,col sep=comma]{data/q2-trace.csv};
+    \draw[measure] (axis cs:68.29519,100) -- (axis cs:68.29519,2000000);
+    \node[detail,anchor=east,text=signal] at (axis cs:67,220000) {$68.295^\circ$};
+  \end{semilogyaxis}
+  \node[anchor=west,detail] at (34,177) {直径上界 $U$（m，对数刻度）};
+  \node[anchor=west,detail] at (236,177) {三种选点的直径上界 $U$（m）};
+  \begin{scope}[shift={(294,49)},x=15.1pt,y=1pt]
+    \draw (0,0) -- (7,0);
+    \foreach \v in {0,...,7}{
+      \draw (\v,0) -- (\v,-3);
+      \draw[black!15,line width=.38pt] (\v,0) -- (\v,114);
+    }
+    \foreach \v/\val in {0/214,2/216,4/218,6/220}{
+      \node[below,detail] at (\v,-3) {\val};
+    }
+    \foreach \v/\pos/\lab in {.549/97/{图中最小值},3.655/59/{等分量点},5.896/21/{交会角最优}}{
+      \node[anchor=east,detail] at (-.28,\pos) {\lab};
+      \draw[thin guide] (0,\pos) -- (7,\pos);
+    }
+    \coordinate (B) at (.549,97);
+    \coordinate (A) at (3.655,59);
+    \coordinate (C) at (5.896,21);
+    \openmark{B}\squaremark{C}
+    \draw[measure] (A) -- (3.655,0);
+    \fill[signal] (A) circle[radius=2.65pt];
+    \node[spec,above=3pt] at (B) {$214.549$};
+    \node[spec,above=3pt,text=signal] at (A) {$217.655$};
+    \node[spec,above=3pt] at (C) {$219.896$};
+  \end{scope}
+  \node[subfig] at (117,6) {(a)\quad 固定步长 $707.107\units{m}$};
+  \node[subfig] at (329,6) {(b)\quad 原图标注值，实心点为所选方案};
+\end{tikzpicture}

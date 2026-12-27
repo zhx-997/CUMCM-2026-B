@@ -1,0 +1,40 @@
+% Shared by the typeset report and by the stand-alone SVG figures.
+\usepackage{amsmath,booktabs,tikz,pgfplots}
+\setmainfont{TeXGyreTermesX-Regular.otf}[
+  BoldFont=TeXGyreTermesX-Bold.otf,
+  ItalicFont=TeXGyreTermesX-Italic.otf,
+  BoldItalicFont=TeXGyreTermesX-BoldItalic.otf]
+\usepackage[noOT1]{newtxmath}
+\AtBeginDvi{\special{pdf:mapfile newtx.map}}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\pgfplotsset{compat=1.17}
+\definecolor{signal}{HTML}{BA1C1C}
+\definecolor{guide}{gray}{0.49}
+\newcommand{\diagramfont}{\normalfont\songti\fontsize{10.5}{13}\selectfont}
+\newcommand{\labelfont}{\normalfont\songti\fontsize{9.4}{11.6}\selectfont}
+\newcommand{\units}[1]{\,\mathrm{#1}}
+\newcommand{\pointmark}[1]{\fill[black] (#1) circle[radius=1.7pt];}
+\newcommand{\openmark}[1]{\draw[black,fill=white,line width=.8pt] (#1) circle[radius=2.5pt];}
+\newcommand{\squaremark}[1]{\draw[black,fill=white,line width=.7pt]
+  ($(#1)+(-2.15pt,-2.15pt)$) rectangle ($(#1)+(2.15pt,2.15pt)$);}
+\tikzset{
+  drawing/.style={x=1pt,y=1pt,line width=.62pt,line join=round,>=Stealth,
+    every node/.style={font=\diagramfont,inner sep=1.7pt,outer sep=0pt}},
+  detail/.style={font=\labelfont},
+  thin guide/.style={draw=guide,line width=.43pt},
+  projection/.style={thin guide,dash pattern=on 2.2pt off 1.9pt},
+  measure/.style={draw=signal,line width=.88pt,dash pattern=on 3.35pt off 2.1pt},
+  wire/.style={-{Stealth[length=4.2pt,width=3.35pt]},line width=.62pt},
+  return wire/.style={measure,-{Stealth[length=4.6pt,width=3.8pt]}},
+  module/.style={draw,fill=white,align=center,minimum height=31pt,inner sep=1pt},
+  spec/.style={font=\labelfont,fill=white,inner sep=1.4pt},
+  subfig/.style={font=\diagramfont,anchor=base,inner sep=0pt}
+}
+\pgfplotsset{engineering/.style={
+  scale only axis, axis lines=box, axis line style={line width=.53pt,black},
+  tick align=outside, major tick length=2.6pt, minor tick length=1.6pt,
+  tick style={black,line width=.46pt}, tick label style={font=\labelfont},
+  label style={font=\diagramfont}, scaled ticks=false,
+  grid=none, clip=true,
+  every axis plot/.append style={draw=black,line width=.8pt}
+}}

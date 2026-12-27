@@ -1,0 +1,62 @@
+% Coordinates are in metres. Left: equal scales. Right: eastward offset
+% from the source; the horizontal axis is magnified independently.
+\begin{tikzpicture}[drawing]
+  \path[use as bounding box] (0,0) rectangle (432,234);
+  \begin{scope}[shift={(106,131)},x=.049pt,y=.049pt]
+    \coordinate (O) at (0,0);
+    \draw[thin guide,wire] (-2010,0) -- (2060,0) node[right] {$x$};
+    \draw[thin guide,wire] (0,-1950) -- (0,2020) node[right] {$y$};
+    \draw (O) circle[radius=88.2pt];
+    \foreach \u in {-1,1}{
+      \fill ({\u*942.164},0) circle[radius=1.9pt];
+      \fill (0,{\u*942.164}) circle[radius=1.9pt];
+      \foreach \v in {-1,1}{
+        \fill ({\u*735.319},{\v*735.319}) circle[radius=1.9pt];
+        \foreach \xx/\yy in {1801.001/500.587,500.587/1801.001,1312.175/1312.175}{
+          \coordinate (T) at ({\u*\xx},{\v*\yy});
+          \draw[black,fill=white,line width=.65pt]
+             ($(T)+(-1.65pt,-1.65pt)$) rectangle ($(T)+(1.65pt,1.65pt)$);
+        }
+      }
+    }
+    \pointmark{O}
+    \node[above left=2.5pt] at (O) {$O$};
+    \draw[measure,shorten <=2.5pt,shorten >=2.5pt] (1801.001,-500.587) -- (1800,0) -- (1801.001,500.587);
+    \fill[signal] (1800,0) circle[radius=2pt];
+    \node[above left=1pt,text=signal] at (1800,0) {$G$};
+    \draw[wire] (O) -- (207:88.2pt);
+    \path (O) -- node[pos=.63,sloped,below,detail] {$1800\units{m}$} (207:88.2pt);
+  \end{scope}
+  \begin{scope}[shift={(328,133)},x=43pt,y=.146pt]
+    \fill[black!5] (0,-550) rectangle (1.57,550);
+    \draw[wire] (-1.36,0) -- (1.67,0);
+    \draw[wire] (0,-572) -- (0,593) node[above,detail] {$y$（m）};
+    \foreach \v in {-500,500}{
+      \draw[projection] (-.08,\v) -- (1.001,\v);
+      \node[anchor=east,detail] at (-.09,\v) {$\v$};
+    }
+    \coordinate (G) at (0,0);
+    \coordinate (T) at (1.001,500.587);
+    \coordinate (B) at (1.001,-500.587);
+    \coordinate (W) at (-1,0);
+    \draw[measure] (T) -- (G) -- (B);
+    \squaremark{T}\squaremark{B}\openmark{W}
+    \fill[signal] (G) circle[radius=2.05pt];
+    \node[above left=3pt,text=signal] at (G) {$G$};
+    \node[right=2pt] at (T) {$S_+$};
+    \node[right=2pt] at (B) {$S_-$};
+    \node[above,detail] at (-1,28) {背面};
+    \node[below=3.5pt,detail] at (W) {$-1$};
+    \node[below left=3pt,detail] at (G) {$0$};
+    \node[anchor=west,detail] at (1.01,82) {正东};
+    \node[detail,anchor=west] at (.75,-94) {$x-1800$（m）};
+  \end{scope}
+  \fill (49,29) circle[radius=1.9pt];
+  \node[anchor=west,detail] at (54,29) {域内 9 站};
+  \coordinate (K) at (124,29);
+  \squaremark{K}
+  \node[anchor=west,detail] at (129,29) {域外 12 站};
+  \node[detail] at (329,32) {$S_{\pm}=(1801.001,\,\pm500.587)\units{m}$};
+  \node[subfig] at (105,7) {(a)\quad 主扫描点的实际分布};
+  \node[subfig] at (328,7) {(b)\quad 圆域东端局部，横向放大};
+\end{tikzpicture}

@@ -1,0 +1,214 @@
+% !TeX program = xelatex
+% Compile twice from the tex directory. The drawings are native TikZ inputs.
+\PassOptionsToPackage{no-math}{fontspec}
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[margin=25mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{caption,fancyhdr}
+\input{style}
+\ctexset{
+  section={format=\raggedright\bfseries\zihao{3},beforeskip=0pt,afterskip=8pt},
+  subsection={format=\raggedright\bfseries\zihao{4},beforeskip=10pt,afterskip=4pt}
+}
+\linespread{1.19}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.19}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 无线电干扰源的快速自动定位与清除}
+\fancyhead[R]{\small 2026 年全国大学生数学建模竞赛\enspace B 题}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\fancypagestyle{front}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\captionsetup{font=small,labelsep=quad,skip=5pt}
+\captionsetup[table]{position=above}
+\raggedbottom
+\newcommand{\showdrawing}[3][1]{%
+  \par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}
+  \centering\scalebox{#1}{\input{diagrams/#2}\unskip}\par
+  \captionof{figure}{#3}
+  \end{minipage}\par\addvspace{6pt}}
+\newcommand{\subhead}[1]{\par\addvspace{9pt}\noindent{\bfseries\zihao{4}#1}\par\nobreak}
+\begin{document}
+\thispagestyle{front}
+{\centering
+  {\zihao{2}\bfseries 无线电干扰源的快速自动定位与清除\par}
+  \vspace{6pt}
+  {\zihao{-4}2026 年高教社杯全国大学生数学建模竞赛 B 题\quad 算法设计与几何验证\par}
+}
+\vspace{10pt}
+
+机器狗在半径为 $1800\units{m}$ 的圆域内搜索 10 至 16 个干扰源。每个干扰源
+独占一个固定频道，程序只能通过检测和清除指令获取反馈。算法需在未知源数的条件下
+完成全域搜索，并在清除全部干扰源的前提下缩短任务时间。
+
+\subhead{观测与控制条件}
+以目标圆心为坐标原点，正东为 $x$ 轴正向，正北为 $y$ 轴正向。测向机从正东
+逆时针量取示向度。短时间内同一地点的测角误差固定，改善定位精度需要改变测站位置。
+
+{\centering\small
+\captionof{table}{设备参数及其对控制策略的约束}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+参数 & 取值 & 控制条件 \\
+\midrule
+可用频道 & 1 至 20 & 初始频道为 1，每次只检测一个频道 \\
+测向误差 & $[-1^\circ,1^\circ]$ & 按误差区间保留候选源位置 \\
+有效接收半径 & $1000$ 至 $1500\units{m}$ & 搜索覆盖按最小值设计 \\
+强信号范围 & 不超过 $5\units{m}$ & 发射范围内可直接请求清除 \\
+光学作用距离 & 不超过 $20\units{m}$ & 与干扰源的发射朝向无关 \\
+\bottomrule
+\end{tabular*}\par}
+
+\subhead{单频道处理流程}
+测向机返回示向度 $\theta$ 后，程序更新定位多边形 $P$，再确定清除点 $C$。未收到
+信号时，机器狗沿搜索路线继续检测。收到近距离反馈时，可跳过交会定位。
+
+\showdrawing{flow}{有效测向与近距离反馈对应不同的清除路径。虚线表示换站补测与清除失败后的重新选点。}
+
+\subhead{时间与停止条件}
+设总路程为 $L$（m），换频、检测、光学定位和清除成功的次数分别为
+$n_s,n_m,n_o,n_c$。移动速度为 $5\units{m/s}$，模拟器累计的虚拟耗时为
+\[
+ T=L/5+n_s+5n_m+3n_o+2n_c \quad (\mathrm{s}).
+\]
+演练时，清除比例为 $n_c/N$，其中 $N$ 为干扰源总数。若 $n_c>0$，平均定位清除时间为
+$T/n_c$。程序实际运行时间另计。每个频道均已确认清除或按相应覆盖条件排除后，搜索结束。
+
+\clearpage
+\section{交会定位与光学覆盖条件}
+
+设第 $i$ 次测量的站点为 $S_i$，示向度为 $\theta_i$，误差上限为 $\varepsilon$。
+记 $u(\alpha)=(\cos\alpha,\sin\alpha)$。候选源位置 $X$ 位于两条边界射线之间，
+满足下列二维叉积约束。
+\[
+ \begin{aligned}
+ u(\theta_i-\varepsilon)\times(X-S_i)&\ge 0,\\
+ u(\theta_i+\varepsilon)\times(X-S_i)&\le 0.
+ \end{aligned}
+\]
+程序以目标圆域的外接正方形为初始区域，每次沿两条边界裁剪，得到凸多边形 $P$。
+这一处理保留了部分圆外位置，观测较少时可能高估实际定位范围。
+
+\subhead{清除点的选择}
+设 $V$ 为 $P$ 的顶点集。多边形直径 $D$ 与最小覆盖半径 $R_*$ 分别为
+\[
+ D=\max_{A,B\in V}\|A-B\|,\qquad
+ R_*=\min_{Q\in\mathbb R^2}\max_{X\in V}\|X-Q\|.
+\]
+半径为 $D/2$ 的圆若能覆盖最远点对 $A,B$，圆心必为线段 $AB$ 的中点。
+若有其他顶点落在圆外，就必须增大半径。程序枚举顶点、顶点对的中点以及非共线
+三点的外心，取所需覆盖半径最小的候选圆心。
+
+\showdrawing{q1_geometry}{案例 C 的前三次测量确定了同一个三角形。灰色圆盘表示半径为 $20\units{m}$ 的光学探测范围，点线圆为最小覆盖圆。改变清除点即可覆盖全部顶点。}
+
+\subhead{误差界与算例结果}
+按题设 $\varepsilon=1^\circ$，三次测量后直径为 $32.67\units{m}$。改用最小覆盖圆圆心后，
+最远距离从 $21.52\units{m}$ 降至 $17.12\units{m}$。原程序另为舍入预留 $0.01^\circ$。
+
+{\centering\small
+\captionof{table}{固定观测输入下的定位结果，长度单位为 m}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+误差界 & 案例 A 直径 & 案例 B 直径 & 案例 B 最小半径 & 案例 C 第三次最小半径\\
+\midrule
+$\pm1.00^\circ$ & 69.8841 & 56.1446 & 28.5593 & 17.1165\\
+$\pm1.01^\circ$ & 70.5844 & 56.8647 & 28.9256 & 17.4834\\
+\bottomrule
+\end{tabular*}\par}
+
+\clearpage
+\section{全向源的第二站选取}
+
+以首站 $S$ 为原点，首次示向为 $a$ 轴正向。两条误差边界上距 $S$ 为 $1000\units{m}$
+的点记为 $C_\pm$。以这三点为圆心、半径为 $1000\units{m}$ 的三圆盘交集为候选区域。
+
+\showdrawing[.96]{q2_safe_region}{两处候选源距首站分别为 $600$ 和 $900\units{m}$，从第二站 $P$ 观测的方位角相差 $27.35^\circ$。}
+
+设首站到源的距离为 $r$，步长为 $s$，偏角为 $\varphi$。第二站到源的距离 $d$ 满足
+\[
+ d^2 \le f(r)=s^2+r^2-2sr\cos(|\varphi|+1^\circ).
+\]
+当 $0\le r\le1000$ 时，$f(r)$ 为凸函数，最大值在端点取得。三圆盘约束保证
+$f(0)$ 和 $f(1000)$ 均不超过 $1000^2$。当 $r>1000$ 时，首站能接收信号意味着
+实际接收半径至少为 $r$。由于 $f(r)-r^2$ 随 $r$ 增大而减小，第二站仍在接收范围内。
+
+取 $s=500\sqrt{2}\units{m}$，由 $f(1000)\le1000^2$ 得
+$|\varphi|\le\arccos(s/2000)-1^\circ\approx 68.295^\circ$。选用的等分量方案偏角为 $45^\circ$。
+
+\showdrawing[.96]{q2_U_phi}{固定步长下的定位直径上界。左图由原矢量图的 52 个折线顶点还原，虚线标出允许偏角上限。右图直接采用原图单独标注的三个数值。}
+
+\clearpage
+\section{全向源的七站覆盖}
+
+圆心 $O$ 为首站，外圈六站均匀布置在半径为 $1200\units{m}$ 的同心圆上。
+任一源位置与最近外圈站相对于 $O$ 的方位差不超过 $30^\circ$。设源距圆心为 $r$，
+距离最近的检测点可能是圆心，也可能是外圈站。取两者中较小的距离，得到给定 $r$
+时最近站距的上界
+\[
+ d_{\max}(r)=\min\left\{r,\sqrt{r^2+1200^2-2400r\cos 30^\circ}\right\}.
+\]
+
+\showdrawing{q3_v10}{七站覆盖的最不利位置位于圆周。沿角平分线向外移动时，最近站在距原点约 $692.82\units{m}$ 处由中心站变为外圈站。}
+
+\subhead{覆盖半径}
+在两相邻外圈站夹角的平分线上，令上式两项相等，可得分界半径
+\[
+ r_0=\frac{1200}{2\cos30^\circ}\approx692.820\units{m}.
+\]
+在 $[0,r_0]$ 上，最近站距等于 $r$。在 $[r_0,1800]$ 上，外圈站距的平方是
+关于 $r$ 的凸二次函数，只需比较两个端点。最大值出现在目标圆周上的 $G$ 点，
+此处到 $S_1$ 和 $S_2$ 等距。
+\[
+ d_{\max}(1800)=\sqrt{1800^2+1200^2-2\cdot1800\cdot1200\cos30^\circ}
+ \approx968.902\units{m}.
+\]
+相对最小接收半径 $1000\units{m}$，七站布局保留了约 $31.098\units{m}$ 的距离余量。
+若指定频道在七站均无信号，则该频道没有尚未清除的全向源。
+
+\subhead{定位与清除}
+收到示向度后，程序按第一问的半平面约束更新该频道的可行位置集。方案将清除阈值设为
+$19.5\units{m}$，预留 $0.5\units{m}$ 余量。超过阈值时可继续补测，或按边长 $25\units{m}$
+的方格细分。格心到最远角点的距离为 $25/\sqrt{2}\approx17.678\units{m}$，满足
+光学探测距离要求。清除成功后，才将该频道移出待处理队列。
+
+\clearpage
+\section{定向源的方位覆盖}
+
+若定向源 $G=(1800,0)$ 朝正东发射，机器狗在 $(1799,0)$ 处距源仅 $1\units{m}$，
+却位于背面。圆外的两站 $S_\pm$ 距源约 $500.59\units{m}$，均在发射范围内。
+
+\showdrawing{q4_21points}{21 个主扫描点中，9 站在目标圆内，12 站在圆外。右图单独放大了横向坐标，阴影表示发射侧，虚线连至能接收信号的两站。}
+
+\subhead{最大方位空隙}
+固定源位置，选取距离不超过 $1000\units{m}$ 且与源不重合的检测点。将其方位角从小到大
+排列为 $\alpha_1,\ldots,\alpha_k$，并令 $\alpha_{k+1}=\alpha_1+360^\circ$。
+最大方位空隙为
+\[
+ \Delta_{\max}=\max_{1\le i\le k}(\alpha_{i+1}-\alpha_i).
+\]
+若 $\Delta_{\max}\le180^\circ$，则任何含边界的 $180^\circ$ 发射扇区都至少包含一站。
+没有可用站点时，程序将空隙记为 $360^\circ$。源与站点重合时，程序保守地忽略该站。
+
+{\centering\small
+\captionof{table}{按配图中的三位小数坐标核对主扫描点布局}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+取样范围 & 间隔 & 样点数 & 最大方位空隙 & 超过 $180^\circ$ 的点数\\
+\midrule
+圆内及边界网格 & $10\units{m}$ & 101\,765 & $179.7709^\circ$ & 0\\
+圆周 & $0.1^\circ$ & 3\,600 & $179.7709^\circ$ & 0\\
+\bottomrule
+\end{tabular*}\par}
+
+最大空隙距上限仅约 $0.23^\circ$，结果限于所检样点。竞赛图中的 $450\units{m}$ 前向探测
+与 22 点恢复路线缺少完整参数，未计入检验。
+
+\subhead{材料与复算范围}
+第一问保留竞赛程序的几何函数与算例，后三问依据配图复核布点方案。正式测试日志
+未收录。设备与接口参数见 2026 年国赛 B 题正文、附录 1 至 4 与附件 1、2。
+\end{document}

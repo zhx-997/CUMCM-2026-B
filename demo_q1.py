@@ -1,6 +1,5 @@
 import argparse
 import math
-from pathlib import Path
 
 from q1_geometry import (
     ERROR_DEG, diameter_circle_check, intersection_region, min_enclosing_circle,
@@ -44,58 +43,33 @@ def describe(label, poly):
     print(f"最小覆盖圆圆心 ({center[0]:.4f}, {center[1]:.4f})   半径 {r_min:.4f} m")
 
 
-def draw_cases(polygons, diameters):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import Circle, Polygon
-
-    out = Path(__file__).resolve().parent / ".work"
-    out.mkdir(exist_ok=True)
-    plt.rcParams["svg.fonttype"] = "none"
-    for name, poly in polygons.items():
+def measurement_series(error):
+    """案例 C 每次测量后的直径、中点最远距离和最小覆盖半径，单位为米。"""
+    for k in range(1, len(msC) + 1):
+        poly = region(msC[:k], error)
         d, pair = polygon_diameter(poly)
-        mid, r, _, _ = diameter_circle_check(poly, d, pair)
-        center, radius = min_enclosing_circle(poly)
-        fig, ax = plt.subplots(figsize=(6.5, 5.8), layout="constrained")
-        ax.add_patch(Polygon(poly, closed=True, fc="#faeeda", ec="#ba7517",
-                             label="Feasible region"))
-        ax.plot(*zip(*pair), "o-", color="#a32d2d", ms=4, label="Diameter")
-        ax.add_patch(Circle(mid, r, fill=False, color="#a32d2d", ls="--",
-                            label="Diameter circle"))
-        ax.add_patch(Circle(center, radius, fill=False, color="#0f6e56",
-                            label="Smallest enclosing circle"))
-        ax.autoscale_view()
-        ax.set_aspect("equal")
-        ax.set(xlabel="x (m)", ylabel="y (m)", title=f"Case {name}    D = {d:.3f} m")
-        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncols=2)
-        fig.savefig(out / f"case_{name}.svg", metadata={"Date": None})
-        plt.close(fig)
-    fig, ax = plt.subplots(figsize=(6.5, 4), layout="constrained")
-    steps = range(1, len(diameters) + 1)
-    ax.semilogy(steps, diameters, "o-", color="#185fa5")
-    ax.set(xticks=list(steps), xlabel="Number of measurements",
-           ylabel="Diameter (m)", title="Case C    Sequential measurements")
-    ax.grid(alpha=0.25)
-    fig.savefig(out / "case_C.svg", metadata={"Date": None})
-    plt.close(fig)
+        farthest = diameter_circle_check(poly, d, pair)[3]
+        radius = min_enclosing_circle(poly)[1]
+        yield k, d, farthest, radius
 
 
 def main():
     parser = argparse.ArgumentParser(description="第一问的三组交会定位案例")
     parser.add_argument("--error", type=float, choices=(1.0, ERROR_DEG), default=ERROR_DEG,
                         help="角度误差上限，单位为度。默认沿用原程序的 1.01")
-    parser.add_argument("--plot", action="store_true", help="用 Matplotlib 导出三张 SVG")
+    parser.add_argument("--plot", action="store_true", help="用 XeLaTeX 和 TikZ 输出三张 SVG")
     args = parser.parse_args()
     print(f"示向度误差界 ±{args.error}°")
     polygons = {"A": region(msA, args.error), "B": region(msB, args.error)}
     for name, poly in polygons.items():
         describe(name, poly)
-    diameters = [polygon_diameter(region(msC[:k], args.error))[0]
-                 for k in range(1, len(msC) + 1)]
-    print("案例 C   逐次测量后的直径（m） " + " → ".join(f"{d:.2f}" for d in diameters))
+    rows = list(measurement_series(args.error))
+    print("案例 C   次数   直径 (m)   中点至最远顶点 (m)   最小覆盖半径 (m)")
+    for k, d, farthest, radius in rows:
+        print(f"         {k:4d}   {d:8.2f}   {farthest:17.2f}   {radius:15.2f}")
     if args.plot:
-        draw_cases(polygons, diameters)
+        from render_figures import export_cases
+        export_cases(polygons, rows, args.error)
 
 
 if __name__ == "__main__":

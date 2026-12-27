@@ -2,7 +2,7 @@ import math
 import unittest
 
 from check_layouts import TARGET, largest_gap, scan_points, second_station, seven_station_bound
-from demo_q1 import msA, msB, msC, region
+from demo_q1 import measurement_series, msA, msB, msC, region
 from q1_geometry import (
     diameter_circle_check, dist, intersection_region, min_enclosing_circle,
     polygon_diameter, wedge_clip,
@@ -36,6 +36,20 @@ class GeometryTests(unittest.TestCase):
         sizes = [polygon_diameter(intersection_region(msC[:k]))[0] for k in range(1, 6)]
         self.assertEqual([round(d, 2) for d in sizes], [3001.18, 55.89, 33.37, 23.14, 20.17])
 
+    def test_three_bearing_clearance(self):
+        for error, expected in [(1.0, 17.1165), (1.01, 17.4834)]:
+            with self.subTest(error=error):
+                rows = list(measurement_series(error))
+                self.assertEqual([k for k, *_ in rows], [1, 2, 3, 4, 5])
+                self.assertGreater(rows[1][3], 20)
+                _, d, farthest, radius = rows[2]
+                self.assertLess(d, 40)
+                self.assertGreater(farthest, 20)
+                self.assertAlmostEqual(radius, expected, places=4)
+                self.assertLess(radius, 19.5)
+        _, d, farthest, radius = list(measurement_series(1.0))[2]
+        self.assertEqual([round(x, 2) for x in (d, farthest, radius)], [32.67, 21.52, 17.12])
+
     def test_wraparound(self):
         base = intersection_region([])
         first = wedge_clip(base, (0, 0), -0.1)
@@ -68,6 +82,13 @@ class LayoutTests(unittest.TestCase):
 
     def test_seven_stations(self):
         self.assertAlmostEqual(seven_station_bound(), 968.902, places=3)
+
+    def test_east_facing_source(self):
+        source = (TARGET, 0)
+        visible = {p for p in scan_points() if p[0] >= TARGET and math.dist(source, p) <= 1000}
+        self.assertEqual(visible, {(1801.001, -500.587), (1801.001, 500.587)})
+        for station in visible:
+            self.assertAlmostEqual(math.dist(source, station), 500.59, places=2)
 
     def test_directional_scan(self):
         stations = scan_points()

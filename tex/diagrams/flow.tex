@@ -1,0 +1,19 @@
+% The feedback edges show measurement and clearing decisions for one channel.
+\begin{tikzpicture}[drawing]
+  \path[use as bounding box] (0,0) rectangle (432,124);
+  \node[module,minimum width=66pt] (scan) at (35,64) {按站点巡测\\指定频道};
+  \node[module,minimum width=68pt] (region) at (129,64) {交会定位\\更新多边形};
+  \node[module,minimum width=68pt] (point) at (221,64) {选择清除点\\圆心或格心};
+  \node[module,minimum width=62pt] (clear) at (310,64) {光学定位\\尝试清除};
+  \node[module,minimum width=56pt] (done) at (402,64) {登记成功\\移出队列};
+  \draw[wire] (scan.east) -- node[above,detail] {$\theta$} (region.west);
+  \draw[wire] (region.east) -- node[above,detail] {$P$} (point.west);
+  \draw[wire] (point.east) -- node[above,detail] {$C$} (clear.west);
+  \draw[wire] (clear.east) -- node[above,detail] {成功} (done.west);
+  \draw[wire] (scan.north) -- (35,102) -- node[above,detail]
+      {距离过近，直接在当前站点尝试清除} (310,102) -- (clear.north);
+  \draw[return wire] (region.south) -- (129,27) -- node[below,signal,detail]
+      {换站补测} (35,27) -- (scan.south);
+  \draw[return wire] (clear.south) -- (310,27) -- node[below,signal,detail]
+      {未发现，换点} (221,27) -- (point.south);
+\end{tikzpicture}

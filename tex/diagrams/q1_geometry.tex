@@ -1,0 +1,41 @@
+% Case C, first three observations, error bound 1 degree.
+% Both drawings use the same coordinates and scale (3.76 pt per metre).
+\begin{tikzpicture}[drawing]
+  \path[use as bounding box] (0,0) rectangle (432,210);
+  \foreach \i/\shift in {1/106,2/326}{
+    \begin{scope}[shift={(\shift,113)},x=3.76pt,y=3.76pt]
+      % Coordinates relative to (288, 198) m, with identical translation.
+      \coordinate (A) at (-15.08165528,8.47235608);
+      \coordinate (B) at (11.10963165,-11.05002754);
+      \coordinate (C) at (17.30498891,8.24625098);
+      \coordinate (M) at (-1.98601181,-1.28883573);
+      \coordinate (Q) at (1.07296028,2.81509017);
+      \ifnum\i=1
+        \coordinate (T) at (M);
+      \else
+        \coordinate (T) at (Q);
+      \fi
+      \draw[thin guide,fill=black!3] (T) circle[radius=75.2pt];
+      \draw[fill=white,line width=.75pt] (A) -- (B) -- (C) -- cycle;
+      \ifnum\i=2
+        \draw[black,dash pattern=on 1.1pt off 1.55pt,line width=.6pt] (Q)
+          circle[radius=64.3582255pt];
+      \fi
+      \draw[thin guide,wire] (T) -- node[sloped,detail,below,pos=.63] {$20\units{m}$} ++(260:75.2pt);
+      \draw[measure] (T) -- (C);
+      \pointmark{A}\pointmark{B}\pointmark{C}\openmark{T}
+      \node[above left=11pt] at (A) {$A$};
+      \node[below right=12pt] at (B) {$B$};
+      \node[above right=11pt] at (C) {$C$};
+      \ifnum\i=1
+        \node[below left=1.8pt] at (M) {$M$};
+        \path (M) -- node[pos=.47,sloped,above=1pt,signal,detail] {$21.52\units{m}$} (C);
+      \else
+        \node[above left=1pt] at (Q) {$Q$};
+        \path (Q) -- node[pos=.48,sloped,below=1pt,signal,detail] {$17.12\units{m}$} (C);
+      \fi
+    \end{scope}
+  }
+  \node[subfig] at (106,8) {(a)\quad 最长边中点 $M$，顶点 $C$ 在探测范围外};
+  \node[subfig] at (326,8) {(b)\quad 最小覆盖圆圆心 $Q$，覆盖全部顶点};
+\end{tikzpicture}

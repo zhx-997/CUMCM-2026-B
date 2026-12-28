@@ -21,7 +21,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 let graphic, duration, cues, labels;
 let seconds = 0, current = -1, running = !reduced.matches, frameId, last;
 let requestNumber = 0;
-let dial, angleLabel, pointer;
+let dial, angleLabel, pointer, stationNotes, liveNote, selection;
 
 function layout() {
   if (!graphic) return;
@@ -36,37 +36,53 @@ function layout() {
   graphic.querySelector("#divide").setAttribute("d", mobile ? "M40 553H544" : "M584 36V512");
 }
 
+function stationFeedback(angle, activeIndex) {
+  for (const [i, group] of stationNotes.entries()) {
+    group.style.display = i === activeIndex ? "" : "none";
+  }
+  liveNote.style.display = activeIndex < 0 ? "" : "none";
+  if (activeIndex >= 0) return;
+  // 三个圆心分别为首站和偏离首次示向 ±1° 的两个边界点。
+  const radius = 1000;
+  const step = Math.hypot(500, 500);
+  const phi = angle * Math.PI / 180;
+  const epsilon = Math.PI / 180;
+  const x = step * Math.cos(phi), y = step * Math.sin(phi);
+  const dx = x - radius * Math.cos(epsilon);
+  const dy = radius * Math.sin(epsilon);
+  const far = Math.max(step, Math.hypot(dx, y-dy), Math.hypot(dx, y+dy));
+  const [heading, distance, margin] = liveNote.querySelectorAll("text");
+  heading.textContent = far <= radius ? "位于三圆盘交集内" : "超出保证接收的范围";
+  distance.textContent = "第二站到三个圆心的最大距离为 " + far.toFixed(2) + " m。";
+  margin.textContent = (far<=radius ? "接收余量 " : "超出接收上限 ") + Math.abs(radius-far).toFixed(2) + " m。";
+}
+
 function draw(t) {
   seconds = Math.max(0, Math.min(t, duration - .001));
   graphic.setCurrentTime(seconds);
+  current = cues.filter(c => c <= seconds).length - 1;
+  let index = current;
   if (dial) {
     const knots = dial[1];
     const end = knots.findIndex(([time]) => time > seconds);
     const [a, startAngle] = knots[end - 1];
     const [b, endAngle] = knots[end];
     const angle = startAngle + (endAngle-startAngle) * (seconds-a) / (b-a);
-    angleLabel.textContent = angleLabel.dataset.symbol + " = " + angle.toFixed(2) + "°";
-    if (angleLabel.dataset.symbol === "φ") {
-      const beyond = angle > knots[4][1] + 1e-9;
-      const active = seconds >= cues[4] ? 4 : beyond ? 3 :
-        Math.abs(angle-knots[4][1])<.001 ? 2 : angle >= 45 ? 1 : 0;
-      for (const [i, group] of [...graphic.querySelectorAll("#info [id^='state-']")].entries()) {
-        group.style.display = i === active ? "" : "none";
-      }
-    }
+    angleLabel.textContent = angleLabel.dataset.symbol + " = " + angle.toFixed(3) + "°";
+    if (startAngle !== endAngle) index = -1;
+    if (stationNotes) stationFeedback(angle, index);
   }
   seek.value = String(seconds);
   seek.style.setProperty("--filled", (100 * seconds / duration) + "%");
   clock.textContent = seconds.toFixed(1) + " / " + duration.toFixed(1) + " s";
-  const index = cues.filter(c => c <= seconds).length - 1;
-  if (current === index) return;
-  current = index;
+  if (selection === index) return;
+  selection = index;
   for (const [i, button] of Array.from(steps.children).entries()) {
-    if (i === current) button.setAttribute("aria-current", "step");
+    if (i === index) button.setAttribute("aria-current", "step");
     else button.removeAttribute("aria-current");
   }
-  readout.textContent = labels[current];
-  seek.setAttribute("aria-valuetext", labels[current]);
+  readout.textContent = index < 0 ? (stationNotes ? "偏角调整" : "朝向调整") : labels[index];
+  seek.setAttribute("aria-valuetext", readout.textContent);
 }
 
 function tick(now) {
@@ -92,7 +108,7 @@ function jump(index) {
   if (!graphic) return;
   const target = (index + cues.length) % cues.length;
   setRunning(false);
-  draw(cues[target] + .6);
+  draw(cues[target] + (location.hash === "#localization" ? 1.6 : .6));
 }
 
 async function openChapter() {
@@ -111,11 +127,18 @@ async function openChapter() {
   const plot = graphic.querySelector("#plot");
   dial = plot.dataset.dial ? JSON.parse(plot.dataset.dial) : null;
   angleLabel = graphic.querySelector("#angle");
+  stationNotes = null;
+  liveNote = null;
+  selection = null;
   if (key === "station") {
-    for (const g of graphic.querySelectorAll("#info [id^='state-']")) {
+    stationNotes = Array.from(graphic.querySelectorAll("#info [id^='state-']"));
+    for (const g of stationNotes) {
       g.querySelector("animate").remove();
       g.setAttribute("opacity","1");
     }
+    liveNote = stationNotes[0].cloneNode(true);
+    liveNote.id = "comparison";
+    graphic.querySelector("#info").append(liveNote);
   }
   pointer = null;
   duration = Number(graphic.dataset.duration);
@@ -180,6 +203,10 @@ function aim(event) {
   const raw = Math.atan2(cy-p.y,p.x-cx) * 180/Math.PI;
   const maxAngle = Math.max(...knots.map(v=>v[1]));
   const angle = maxAngle === 360 ? (raw+360)%360 : Math.min(maxAngle,Math.max(0,raw));
+  if (angle===0) {
+    draw(.6);
+    return;
+  }
   for(let i=1;i<knots.length;i++){
     const [start,v] = knots[i-1];
     const [end,w] = knots[i];

@@ -6,8 +6,8 @@
   <meta name="description" content="交会定位、第二站选取、全向源七站覆盖与定向源发射范围的几何演示。可暂停、逐步查看和拖动时间轴。">
   <meta name="referrer" content="no-referrer">
   <title>无线电干扰源的快速自动定位与清除 · CUMCM 2026 B</title>
-  <link rel="stylesheet" href="screen.css?v=bi1">
-  <script src="player.js?v=bi1" defer></script>
+  <link rel="stylesheet" href="screen.css?v=series1">
+  <script src="player.js?v=series1" defer></script>
 </head>
 <body>
   <header>
@@ -33,9 +33,9 @@
     </div>
     <section id="player" aria-label="算法动画" data-aria-en="Algorithm animations">
       <nav id="chapters" aria-label="选择问题" data-aria-en="Choose a problem">
-        <a href="#localization"><small>01</small><span data-en="Triangulation">交会定位</span></a>
+        <a href="#localization" aria-current="page"><small>01</small><span data-en="Triangulation">交会定位</span></a>
         <a href="#station"><small>02</small><span data-en="Second station">第二站选取</span></a>
-        <a href="#coverage" aria-current="page"><small>03</small><span data-en="Seven-station coverage">七站覆盖</span></a>
+        <a href="#coverage"><small>03</small><span data-en="Seven-station coverage">七站覆盖</span></a>
         <a href="#directional"><small>04</small><span data-en="Directional sources">定向源搜索</span></a>
       </nav>
       <div id="stage" aria-busy="true"></div>
@@ -57,6 +57,7 @@
           <span id="readout" role="status"></span>
           <input id="seek" type="range" value="0" min="0" step=".01" aria-label="动画时间轴" data-aria-en="Animation timeline">
           <output id="clock" aria-live="off"></output>
+          <label class="series"><input id="sequence" type="checkbox" checked><span data-en="Play all">四问连播</span></label>
           <select id="speed" aria-label="播放速度" data-aria-en="Playback speed" title="播放速度" data-title-en="Playback speed">
             <option value=".5">0.5×</option><option value="1" selected>1×</option>
             <option value="1.5">1.5×</option><option value="2">2×</option>

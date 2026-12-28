@@ -4,7 +4,45 @@
 
 机器狗在半径 1800 m 的圆域内逐频道搜索干扰源。测向机的角度误差为 ±1°，光学设备的作用距离为 20 m。模型根据方位观测确定清除点，并用测站的空间分布判断搜索范围是否完整。
 
-**[打开交互演示](https://zhx-997.github.io/CUMCM-2026-B/)**　 [技术报告](tex/README.md)　 [赛题与接口](PROBLEM.md)　 [算法推导](DEVELOPMENT.md)　 [LaTeX 源稿](tex/report.tex)
+**[四问连播](https://zhx-997.github.io/CUMCM-2026-B/)**　 [Play all in English](https://zhx-997.github.io/CUMCM-2026-B/?lang=en)　 [技术报告](tex/README.md)　 [赛题与接口](PROBLEM.md)　 [算法推导](DEVELOPMENT.md)　 [LaTeX 源稿](tex/report.tex)
+
+[第一问　交会定位](#q1)　 [第二问　第二站选取](#q2)　 [第三问　七站覆盖](#q3)　 [第四问　定向源搜索](#q4)
+
+<a id="q1"></a>
+
+## 第一问　交会定位与光学覆盖
+
+案例 C 依次加入五次测向结果。第三次测量后，定位区域的直径为 32.67 m。以最长边中点为清除点，最远顶点仍在 21.52 m 外。保持三次观测不变，改用最小覆盖圆圆心，最远距离降至 **17.12 m**，满足 20 m 光学定位条件。
+
+<a href="https://zhx-997.github.io/CUMCM-2026-B/#localization">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="figures/q1_geometry.svg">
+    <img src="docs/motion/localization.svg" alt="第一问动画。五次测向逐步缩小定位区域，第三次测量后比较最长边中点 M 和最小覆盖圆圆心 Q。">
+  </picture>
+</a>
+
+[交互演示 · 逐次查看测量结果](https://zhx-997.github.io/CUMCM-2026-B/#localization)　 [静态图](figures/q1_geometry.svg)　 [几何算法](q1_geometry.py)
+
+<a id="q2"></a>
+
+## 第二问　全向源的第二站选取
+
+第二站需要改变观测方向，同时保持信号接收。固定步长为 707.107 m 时，保证接收的偏角上限为 **68.295°**。选取 45° 时，前向和横向位移各为 500 m。动画中的 80° 位置用于对照超出保证接收范围的情况。
+
+<a href="https://zhx-997.github.io/CUMCM-2026-B/#station">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="figures/q2_safe_region.svg">
+    <img src="docs/motion/station.svg" alt="第二问动画。沿固定步长的圆弧改变第二站位置，对照 45° 选定点、68.295° 临界点和 80° 越界点。">
+  </picture>
+</a>
+
+[交互演示 · 拖动指针查看距离余量](https://zhx-997.github.io/CUMCM-2026-B/#station)　 [静态图](figures/q2_safe_region.svg)　 [偏角与直径上界](figures/q2_U_phi.svg)
+
+<a id="q3"></a>
+
+## 第三问　全向源的七站覆盖
+
+在圆心设一站，另六站均匀布置在半径 1200 m 的同心圆上。目标圆域内任意位置到最近一站的距离最大为 **968.902 m**，小于最小有效接收半径 1000 m。每个频道至多对应一个全向源，七站均无信号时可排除该频道。已收到信号的频道须等模拟器确认清除成功。
 
 <a href="https://zhx-997.github.io/CUMCM-2026-B/#coverage">
   <picture>
@@ -13,22 +51,26 @@
   </picture>
 </a>
 
-*单频道巡测示意。红线表示移动路线，蓝色表示已检测的区域。覆盖率按各站接收圆盘的并集与目标圆域的交集面积计算，重叠部分只计一次。*
+红线表示单频道巡测路线，蓝色表示已测各站接收圆盘与目标圆域相交的区域。重叠部分只计一次，累计覆盖率由首站的 30.86% 增至 100%。
 
-## 算法演示与计算结果
+[交互演示 · 点击测站查看累计覆盖率](https://zhx-997.github.io/CUMCM-2026-B/#coverage)　 [静态图与距离上界](figures/q3_v10.svg)
 
-四段动画均可暂停、调速和逐步查看。在第二问和第四问中，拖动图内的红色指针可改变偏角或发射朝向。
+<a id="q4"></a>
 
-| 交互演示 | 观察内容 | 计算结果 |
-| --- | --- | --- |
-| [01　交会定位](https://zhx-997.github.io/CUMCM-2026-B/#localization) | 案例 C 的五次测向，第三次观测后比较两个清除点 | 最长边中点至最远顶点为 21.52 m，改用最小覆盖圆圆心后降至 17.12 m，满足光学定位条件。 |
-| [02　第二站选取](https://zhx-997.github.io/CUMCM-2026-B/#station) | 固定步长为 707.107 m，改变相对首次示向的偏角 | 允许偏角上限为 68.295°。选取 45° 时，前向和横向位移各为 500 m。 |
-| [03　七站覆盖](https://zhx-997.github.io/CUMCM-2026-B/#coverage) | 点击测站，比较每一步的新增覆盖面积 | 全域内任意位置到最近测站的距离最大为 **968.902 m**，小于最小接收半径 1000 m。 |
-| [04　定向源搜索](https://zhx-997.github.io/CUMCM-2026-B/#directional) | 旋转圆域东端的定向源，观察接收站切换 | 21 站中有 3 站位于该源 1000 m 以内。最大方位空隙为 179.7709°，任一发射朝向至少覆盖一站。 |
+## 第四问　定向源搜索与方位覆盖
 
-全向源搜索采用圆心一站和外圈六站，外圈半径为 1200 m。每个频道至多对应一个源，七站均无信号时可排除该频道。已收到信号的频道须等待模拟器确认清除成功。[七站布点图](figures/q3_v10.svg)标出了覆盖余量最小的位置，计算过程见[第三问推导](DEVELOPMENT.md)。
+将定向源放在目标圆最东端 (1800, 0) m。21 个主扫描点中有 3 个位于该源 1000 m 以内，最大方位空隙为 **179.7709°**。发射扇区宽度为 180°，因此在这个位置，无论朝向如何变化，至少有一个站点能收到信号。
 
-定向源的朝向未知，距离条件还需结合方位条件。程序另外检查了 101,765 个网格点和 3,600 个圆周样点，两组的最大方位空隙均为 179.7709°。该结果限于所检样点。动画展示几何计算，播放时间与竞赛模拟器耗时无关。
+<a href="https://zhx-997.github.io/CUMCM-2026-B/#directional">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="figures/q4_21points.svg">
+    <img src="docs/motion/directional.svg" alt="第四问动画。定向源的发射半圆随朝向旋转，北侧、西侧和南侧测站的接收状态同步变化。">
+  </picture>
+</a>
+
+程序另检验了 101,765 个网格点和 3,600 个圆周样点。两组样点的最大方位空隙均为 179.7709°，该数值结论限于所检样点。
+
+[交互演示 · 旋转发射方向](https://zhx-997.github.io/CUMCM-2026-B/#directional)　 [21 站布点图](figures/q4_21points.svg)　 [布点核对程序](check_layouts.py)
 
 ## 运行与验证
 
@@ -51,7 +93,7 @@ python -m unittest -v
 
 ## 动画生成与本地预览
 
-四段动画使用原生 SVG，浏览器可直接播放。交互页复用同一组文件，支持空格播放或暂停、左右方向键逐步切换。在仓库根目录启动本地 HTTP 服务后，可通过 `http://localhost:8000/` 访问交互页。
+四段动画使用原生 SVG 展示几何计算，播放时间与竞赛模拟器耗时无关。交互页默认从第一问依次播放，点击各问的动图可单独循环该题。播放器支持空格播放或暂停、左右方向键逐步切换。在仓库根目录启动本地 HTTP 服务后，可通过 `http://localhost:8000/` 访问交互页。
 
 ```bash
 python -m http.server 8000 --bind localhost --directory docs

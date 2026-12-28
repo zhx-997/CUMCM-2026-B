@@ -13,6 +13,9 @@ const languageButton = document.getElementById("language");
 const resources = document.getElementById("resources");
 const message = document.getElementById("error");
 const nav = Array.from(document.querySelectorAll("#chapters a"));
+const chapterOrder = nav.map(link => link.hash.slice(1));
+const sequence = document.getElementById("sequence");
+const graphics = new Map();
 const descriptions = {
   coverage: [
     "点击站点或柱形可查看该步覆盖率。路线用于演示单频道巡测，动画时长不计入模拟器耗时。",
@@ -177,7 +180,14 @@ function tick(now) {
   if (!running || !graphic) return;
   const delta = Math.max(0, (now - last) / 1000);
   last = now;
-  draw((seconds + delta * Number(speed.value)) % duration);
+  const nextTime = seconds + delta * Number(speed.value);
+  if (sequence.checked && nextTime >= duration) {
+    draw(duration);
+    const nextIndex = (chapterOrder.indexOf(chapterKey) + 1) % chapterOrder.length;
+    loadChapter(chapterOrder[nextIndex]);
+    return;
+  }
+  draw(nextTime % duration);
   frameId = requestAnimationFrame(tick);
 }
 
@@ -186,7 +196,7 @@ function setRunning(active) {
   running = active;
   play.classList.toggle("running", running);
   labelControls();
-  if (running && graphic) {
+  if (running && graphic && stage.getAttribute("aria-busy") !== "true" && !document.hidden) {
     last = performance.now();
     frameId = requestAnimationFrame(tick);
   }
@@ -196,22 +206,21 @@ function jump(index) {
   if (!graphic) return;
   const target = (index + cues.length) % cues.length;
   setRunning(false);
-  draw(cues[target] + (location.hash === "#localization" ? 1.6 : .6));
+  draw(cues[target] + (chapterKey === "localization" ? 1.6 : .6));
 }
 
-async function openChapter() {
-  const number = ++requestNumber;
-  const chapter = location.hash.slice(1);
-  const key = Object.hasOwn(descriptions, chapter) ? chapter : "coverage";
-  stage.setAttribute("aria-busy", "true");
-  const response = await fetch("motion/" + key + ".svg?v=bi1");
-  if (!response.ok) throw new Error("SVG " + response.status);
-  const xml = new DOMParser().parseFromString(await response.text(), "image/svg+xml");
-  if (number !== requestNumber) return;
-  if (xml.documentElement.localName !== "svg" || xml.querySelector("parsererror,script,foreignObject")) {
-    throw new Error("Invalid SVG");
+async function openChapter(key, number) {
+  if (!graphics.has(key)) {
+    const response = await fetch("motion/" + key + ".svg?v=bi1");
+    if (!response.ok) throw new Error("SVG " + response.status);
+    const xml = new DOMParser().parseFromString(await response.text(), "image/svg+xml");
+    if (xml.documentElement.localName !== "svg" || xml.querySelector("parsererror,script,foreignObject")) {
+      throw new Error("Invalid SVG");
+    }
+    graphics.set(key, xml.documentElement);
   }
-  graphic = document.importNode(xml.documentElement, true);
+  if (number !== requestNumber) return;
+  graphic = document.importNode(graphics.get(key), true);
   chapterKey = key;
   const svgTitle = graphic.querySelector("title");
   const titleZh = svgTitle.textContent;
@@ -267,8 +276,15 @@ async function openChapter() {
   setRunning(running);
 }
 
-function loadChapter() {
-  openChapter().catch(error => {
+function loadChapter(key) {
+  cancelAnimationFrame(frameId);
+  stage.setAttribute("aria-busy", "true");
+  sequence.disabled = true;
+  const number = ++requestNumber;
+  openChapter(key, number).then(() => {
+    if (number === requestNumber) sequence.disabled = false;
+  }).catch(error => {
+    if (number !== requestNumber) return;
     setRunning(false);
     graphic = null;
     message.hidden = false;
@@ -278,6 +294,19 @@ function loadChapter() {
     throw error;
   });
 }
+
+// 无题号的入口顺序播放四问。带题号的链接循环指定动画。
+function openFromLink() {
+  const requested = location.hash.slice(1);
+  sequence.checked = !chapterOrder.includes(requested);
+  loadChapter(sequence.checked ? chapterOrder[0] : requested);
+}
+
+sequence.addEventListener("change", () => {
+  const url = new URL(location.href);
+  url.hash = sequence.checked ? "" : chapterKey;
+  history.replaceState(history.state, "", url);
+});
 
 play.addEventListener("click", () => setRunning(!running));
 document.getElementById("prev").addEventListener("click", () => jump(current - 1));
@@ -350,6 +379,6 @@ document.addEventListener("visibilitychange", () => {
 });
 reduced.addEventListener("change", () => { if (reduced.matches) setRunning(false); });
 narrow.addEventListener("change", layout);
-window.addEventListener("hashchange", loadChapter);
+window.addEventListener("hashchange", openFromLink);
 setLanguage(language);
-loadChapter();
+openFromLink();

@@ -54,6 +54,8 @@ html:lang(en) #readout { min-width: 9em; }
 #stage svg [data-seek]:hover { fill: #af292514; }
 .controls { border-top: 1px solid var(--rule); padding: 16px 27px 13px; }
 .toolbar { gap: 7px; }
+.series { display:flex; flex:none; align-items:center; gap:6px; margin-left:10px; min-height:32px; font-size:14px; white-space:nowrap; cursor:pointer; }
+#sequence { margin:0; width:15px; height:15px; accent-color:var(--red); cursor:pointer; }
 button, select { border: none; padding: 0; color: var(--ink); background: none; font: inherit; cursor: pointer; }
 button { display: inline-grid; place-items:center; min-width: 36px; height: 36px; }
 button svg { width: 21px; height: 21px; }
@@ -126,7 +128,8 @@ footer a { white-space: nowrap; color: var(--ink); }
   html:lang(en) #steps:has(>button:nth-child(6):last-child) button { padding:0 1px; }
   .controls { padding:5px 10px 7px; }
   .toolbar { flex-wrap:wrap; gap:0; }
-  #seek { order:-1; margin:0 3px 4px; flex:0 0 calc(100% - 6px); }
+  #seek { order:-2; margin:0 3px 4px; flex:0 0 calc(100% - 96px); }
+  .series { order:-1; width:80px; margin:0 0 4px 10px; font-size:13px; justify-content:end; }
   #readout { display:none; }
   #play { margin-right:3px; width:36px; height:36px; }
   #clock { font-size:11px; margin:auto; }

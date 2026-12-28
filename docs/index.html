@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="交会定位、第二站选取、全向源七站覆盖与定向源发射范围的几何演示。可暂停、逐步查看和拖动时间轴。">
+  <meta name="referrer" content="no-referrer">
+  <title>无线电干扰源的快速自动定位与清除 · CUMCM 2026 B</title>
+  <link rel="stylesheet" href="screen.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="edition">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="9" stroke-dasharray="2 3"/>
+        <path d="M20 0v9m0 22v9M0 20h9m22 0h9"/>
+        <path d="M20 20 32 9" stroke="#b72a26" stroke-width="2.5"/>
+        <circle cx="20" cy="20" r="2.8" fill="#b72a26" stroke="none"/>
+      </svg>
+      <span>CUMCM <b>2026</b><i></i> B 题</span>
+    </div>
+    <nav aria-label="项目资料">
+      <a href="https://github.com/zhx-997/CUMCM-2026-B/blob/main/tex/README.md">技术报告 <span>↗</span></a>
+      <a href="https://github.com/zhx-997/CUMCM-2026-B">GitHub <span>↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>无线电干扰源的快速自动定位与清除</h1>
+      <span class="kind">几何算法演示</span>
+    </div>
+    <section id="player" aria-label="算法动画">
+      <nav id="chapters" aria-label="选择问题">
+        <a href="#localization"><small>01</small>交会定位</a>
+        <a href="#station"><small>02</small>第二站选取</a>
+        <a href="#coverage" aria-current="page"><small>03</small>七站覆盖</a>
+        <a href="#directional"><small>04</small>定向源搜索</a>
+      </nav>
+      <div id="stage" aria-busy="true">
+        <img src="motion/coverage.svg" alt="全向源七站覆盖动画" width="1120" height="548">
+      </div>
+      <div class="controls" hidden>
+        <div class="toolbar">
+          <button id="play" type="button" aria-label="播放" title="播放或暂停（空格）">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path class="play-icon" d="M6.5 3.8v16.4L20 12z"/>
+              <path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z"/>
+            </svg>
+          </button>
+          <button id="prev" type="button" aria-label="上一步" title="上一步（←）">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 5h2.5v14H4zM19 5l-11 7 11 7z"/></svg>
+          </button>
+          <button id="next" type="button" aria-label="下一步" title="下一步（→）">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.5 5H20v14h-2.5zM5 5l11 7-11 7z"/></svg>
+          </button>
+          <span id="readout" role="status"></span>
+          <input id="seek" type="range" value="0" min="0" step=".01" aria-label="动画时间轴">
+          <output id="clock" aria-live="off"></output>
+          <select id="speed" aria-label="播放速度" title="播放速度">
+            <option value=".5">0.5×</option><option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option><option value="2">2×</option>
+          </select>
+          <button id="restart" type="button" aria-label="从头播放" title="从头播放">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>
+          </button>
+          <button id="full" type="button" aria-label="全屏" title="切换全屏">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </button>
+        </div>
+        <div id="steps" role="group" aria-label="跳到关键步骤"></div>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <footer>
+      <p id="note">按指定测站顺序展示几何覆盖。动画时间与模拟器计时无关。</p>
+      <a id="source" href="https://github.com/zhx-997/CUMCM-2026-B/blob/main/DEVELOPMENT.md">查看推导 <span>↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>

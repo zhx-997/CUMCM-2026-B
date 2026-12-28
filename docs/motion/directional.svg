@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1120" height="548" viewBox="0 0 1120 548" role="img" aria-label="定向源的接收范围" data-duration="18" data-cues="0 4.5 9 13.5" data-labels="向东|向北|向西|向南" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<defs>
+<clipPath id="directional0">
+<rect x="23" y="40" width="530" height="456" fill="#172734" />
+</clipPath>
+</defs>
+<title>定向源的接收范围</title>
+<rect x="0" y="0" width="1120" height="548" fill="#ffffff" id="paper" />
+<path d="M584,36 L584,512" stroke="#ccd6dc" stroke-width="1.2" id="divide" />
+<g id="plot" data-dial="[[287,269],[[0,0],[1.55,0],[4.5,90],[6.05,90],[9,180],[10.55,180],[13.5,270],[15.05,270],[18,360]]]">
+<rect x="0" y="0" width="584" height="548" fill="transparent" />
+<text x="538" y="58" font-size="20" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="end" id="angle" data-symbol="θ"></text>
+<g clip-path="url(#directional0)">
+<circle cx="-87.39999999999998" cy="269" r="374.4" fill="#f5f7f8" stroke="#586d78" stroke-width="1.3" stroke-dasharray="5 5" />
+</g>
+<text x="26" y="27" font-size="17" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">目标圆域东端    /    局部</text>
+<text x="541" y="27" font-size="19" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="end">G (1800, 0)</text>
+<circle cx="287" cy="269" r="208.0" fill="none" stroke="#ccd6dc" stroke-width="1.4" />
+<text x="519.0" y="275.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">东</text>
+<text x="287.0" y="43.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">北</text>
+<text x="55.0" y="275.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">西</text>
+<text x="286.99999999999994" y="507.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">南</text>
+<path d="M495.0,269.0 L505.0,269.0" stroke="#586d78" stroke-width="1" />
+<path d="M494.2084972030831,250.8716055084871 L498.19327599545005,250.52298253749646" stroke="#586d78" stroke-width="1" />
+<path d="M491.8400126265393,232.8811790452785 L495.7792436385881,232.18658633461078" stroke="#586d78" stroke-width="1" />
+<path d="M487.9125718681262,215.1656386186757 L491.77627517328244,214.1303624382656" stroke="#586d78" stroke-width="1" />
+<path d="M482.456065123469,197.8598101882609 L486.2148356066126,196.49172961495822" stroke="#586d78" stroke-width="1" />
+<path d="M475.5120197036232,181.0954015579345 L479.13725085176975,179.40492851097173" stroke="#586d78" stroke-width="1" />
+<path d="M467.1332839871633,165.0 L470.597385602301,163.0" stroke="#586d78" stroke-width="1" />
+<path d="M457.3836252121103,149.6961012389824 L460.6602333892663,147.40179549357822" stroke="#586d78" stroke-width="1" />
+<path d="M446.3372441687474,135.30017718519983 L449.40142194122336,132.72902674645368" stroke="#586d78" stroke-width="1" />
+<path d="M434.07821048680194,121.92178951319809 L441.14927829866735,114.85072170133262" stroke="#586d78" stroke-width="1" />
+<path d="M420.6998228148002,109.66275583125258 L423.27097325354634,106.59857805877667" stroke="#586d78" stroke-width="1" />
+<path d="M406.3038987610176,98.6163747878897 L408.5982045064218,95.33976661073373" stroke="#586d78" stroke-width="1" />
+<path d="M391.0,88.86671601283678 L393.0,85.40261439769901" stroke="#586d78" stroke-width="1" />
+<path d="M374.9045984420655,80.4879802963768 L376.59507148902827,76.86274914823022" stroke="#586d78" stroke-width="1" />
+<path d="M358.1401898117391,73.54393487653107 L359.5082703850418,69.78516439338745" stroke="#586d78" stroke-width="1" />
+<path d="M340.8343613813243,68.08742813187379 L341.8696375617344,64.22372482671753" stroke="#586d78" stroke-width="1" />
+<path d="M323.1188209547215,64.15998737346072 L323.81341366538925,60.2207563614119" stroke="#586d78" stroke-width="1" />
+<path d="M305.1283944915129,61.791502796916916 L305.4770174625035,57.80672400454995" stroke="#586d78" stroke-width="1" />
+<path d="M287.0,61.0 L287.0,51.0" stroke="#586d78" stroke-width="1" />
+<path d="M268.8716055084871,61.791502796916916 L268.52298253749643,57.80672400454995" stroke="#586d78" stroke-width="1" />
+<path d="M250.8811790452785,64.15998737346072 L250.18658633461078,60.2207563614119" stroke="#586d78" stroke-width="1" />
+<path d="M233.16563861867567,68.08742813187379 L232.1303624382656,64.22372482671753" stroke="#586d78" stroke-width="1" />
+<path d="M215.8598101882609,73.54393487653104 L214.49172961495822,69.78516439338742" stroke="#586d78" stroke-width="1" />
+<path d="M199.09540155793454,80.4879802963768 L197.40492851097173,76.8627491482302" stroke="#586d78" stroke-width="1" />
+<path d="M183.00000000000006,88.86671601283675 L181.00000000000006,85.40261439769898" stroke="#586d78" stroke-width="1" />
+<path d="M167.6961012389824,98.61637478788973 L165.40179549357822,95.33976661073376" stroke="#586d78" stroke-width="1" />
+<path d="M153.3001771851998,109.66275583125258 L150.72902674645366,106.59857805877667" stroke="#586d78" stroke-width="1" />
+<path d="M139.92178951319812,121.92178951319809 L132.85072170133265,114.85072170133262" stroke="#586d78" stroke-width="1" />
+<path d="M127.66275583125258,135.3001771851998 L124.5985780587767,132.72902674645363" stroke="#586d78" stroke-width="1" />
+<path d="M116.6163747878897,149.69610123898246 L113.3397666107337,147.40179549357828" stroke="#586d78" stroke-width="1" />
+<path d="M106.86671601283675,165.0 L103.40261439769898,163.0" stroke="#586d78" stroke-width="1" />
+<path d="M98.4879802963768,181.0954015579345 L94.86274914823022,179.4049285109717" stroke="#586d78" stroke-width="1" />
+<path d="M91.54393487653107,197.85981018826087 L87.78516439338745,196.49172961495822" stroke="#586d78" stroke-width="1" />
+<path d="M86.08742813187382,215.16563861867564 L82.22372482671753,214.13036243826554" stroke="#586d78" stroke-width="1" />
+<path d="M82.15998737346072,232.8811790452785 L78.2207563614119,232.18658633461078" stroke="#586d78" stroke-width="1" />
+<path d="M79.79150279691692,250.8716055084871 L75.80672400454995,250.52298253749646" stroke="#586d78" stroke-width="1" />
+<path d="M79.0,269.0 L69.0,269.0" stroke="#586d78" stroke-width="1" />
+<path d="M79.79150279691692,287.12839449151284 L75.80672400454995,287.47701746250345" stroke="#586d78" stroke-width="1" />
+<path d="M82.15998737346072,305.1188209547215 L78.2207563614119,305.81341366538925" stroke="#586d78" stroke-width="1" />
+<path d="M86.08742813187379,322.83436138132436 L82.22372482671753,323.8696375617344" stroke="#586d78" stroke-width="1" />
+<path d="M91.54393487653104,340.1401898117391 L87.78516439338742,341.5082703850418" stroke="#586d78" stroke-width="1" />
+<path d="M98.4879802963768,356.90459844206543 L94.8627491482302,358.5950714890282" stroke="#586d78" stroke-width="1" />
+<path d="M106.86671601283678,373.0 L103.40261439769901,375.0" stroke="#586d78" stroke-width="1" />
+<path d="M116.6163747878897,388.3038987610176 L113.33976661073373,390.5982045064218" stroke="#586d78" stroke-width="1" />
+<path d="M127.66275583125258,402.6998228148002 L124.59857805877667,405.27097325354634" stroke="#586d78" stroke-width="1" />
+<path d="M139.9217895131981,416.0782104868019 L132.85072170133262,423.14927829866735" stroke="#586d78" stroke-width="1" />
+<path d="M153.3001771851998,428.3372441687474 L150.72902674645363,431.4014219412233" stroke="#586d78" stroke-width="1" />
+<path d="M167.69610123898235,439.38362521211025 L165.40179549357816,442.6602333892662" stroke="#586d78" stroke-width="1" />
+<path d="M182.99999999999991,449.13328398716317 L180.9999999999999,452.59738560230096" stroke="#586d78" stroke-width="1" />
+<path d="M199.09540155793457,457.5120197036232 L197.40492851097179,461.13725085176986" stroke="#586d78" stroke-width="1" />
+<path d="M215.85981018826095,464.456065123469 L214.49172961495827,468.2148356066126" stroke="#586d78" stroke-width="1" />
+<path d="M233.1656386186757,469.9125718681262 L232.13036243826562,473.77627517328244" stroke="#586d78" stroke-width="1" />
+<path d="M250.8811790452785,473.8400126265393 L250.18658633461078,477.7792436385881" stroke="#586d78" stroke-width="1" />
+<path d="M268.8716055084871,476.2084972030831 L268.52298253749643,480.19327599545005" stroke="#586d78" stroke-width="1" />
+<path d="M286.99999999999994,477.0 L286.99999999999994,487.0" stroke="#586d78" stroke-width="1" />
+<path d="M305.12839449151284,476.2084972030831 L305.47701746250345,480.19327599545005" stroke="#586d78" stroke-width="1" />
+<path d="M323.11882095472146,473.8400126265393 L323.81341366538913,477.7792436385881" stroke="#586d78" stroke-width="1" />
+<path d="M340.83436138132424,469.91257186812624 L341.8696375617343,473.7762751732825" stroke="#586d78" stroke-width="1" />
+<path d="M358.14018981173916,464.45606512346893 L359.50827038504184,468.21483560661255" stroke="#586d78" stroke-width="1" />
+<path d="M374.90459844206555,457.5120197036232 L376.5950714890283,461.13725085176975" stroke="#586d78" stroke-width="1" />
+<path d="M391.0,449.1332839871632 L393.0,452.59738560230096" stroke="#586d78" stroke-width="1" />
+<path d="M406.3038987610176,439.3836252121103 L408.5982045064218,442.6602333892663" stroke="#586d78" stroke-width="1" />
+<path d="M420.6998228148002,428.3372441687475 L423.27097325354634,431.40142194122336" stroke="#586d78" stroke-width="1" />
+<path d="M434.0782104868018,416.07821048680194 L441.14927829866735,423.14927829866735" stroke="#586d78" stroke-width="1" />
+<path d="M446.33724416874736,402.6998228148002 L449.4014219412233,405.2709732535464" stroke="#586d78" stroke-width="1" />
+<path d="M457.38362521211025,388.30389876101765 L460.6602333892662,390.59820450642184" stroke="#586d78" stroke-width="1" />
+<path d="M467.13328398716317,373.0000000000001 L470.59738560230096,375.0000000000001" stroke="#586d78" stroke-width="1" />
+<path d="M475.5120197036232,356.90459844206543 L479.1372508517698,358.5950714890282" stroke="#586d78" stroke-width="1" />
+<path d="M482.456065123469,340.14018981173905 L486.2148356066126,341.5082703850417" stroke="#586d78" stroke-width="1" />
+<path d="M487.9125718681262,322.8343613813243 L491.77627517328244,323.8696375617344" stroke="#586d78" stroke-width="1" />
+<path d="M491.8400126265393,305.1188209547215 L495.7792436385881,305.81341366538925" stroke="#586d78" stroke-width="1" />
+<path d="M494.2084972030831,287.12839449151295 L498.19327599545005,287.47701746250357" stroke="#586d78" stroke-width="1" />
+<g>
+<path d="M287,61 A208,208 0 0 1 287,477 Z" fill="#bed9e2" fill-opacity="0.61" stroke="#285974" stroke-width="1.7" />
+<path d="M287,269 L478.0,269.0" stroke="#b72a26" stroke-width="2.6" />
+<path d="M477,262 L490,269 L477,276 Z" stroke="#b72a26" stroke-width="1.3" stroke-linejoin="round" fill="#b72a26" />
+<animateTransform attributeName="transform" dur="18s" values="0 287.0000 269.0000;0 287.0000 269.0000;-90 287.0000 269.0000;-90 287.0000 269.0000;-180 287.0000 269.0000;-180 287.0000 269.0000;-270 287.0000 269.0000;-270 287.0000 269.0000;-360 287.0000 269.0000" type="rotate" keyTimes="0.00000000;0.08611111;0.25000000;0.33611111;0.50000000;0.58611111;0.75000000;0.83611111;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</g>
+<path d="M287,269 L287.208208,164.877904" stroke="#354b5c" stroke-width="1.1" stroke-dasharray="4 5" />
+<circle cx="287.208208" cy="164.877904" r="7" fill="#ffffff" stroke="#172734" stroke-width="1.7" />
+<text x="306" y="151" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" stroke="#ffffff" stroke-width="4" paint-order="stroke">北侧站</text>
+<path d="M287,269 L108.570112,269.0" stroke="#354b5c" stroke-width="1.1" stroke-dasharray="4 5" />
+<circle cx="108.570112" cy="269.0" r="7" fill="#ffffff" stroke="#172734" stroke-width="1.7" />
+<text x="124" y="247" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" stroke="#ffffff" stroke-width="4" paint-order="stroke">西侧站</text>
+<path d="M287,269 L287.208208,373.122096" stroke="#354b5c" stroke-width="1.1" stroke-dasharray="4 5" />
+<circle cx="287.208208" cy="373.122096" r="7" fill="#ffffff" stroke="#172734" stroke-width="1.7" />
+<text x="306" y="398" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" stroke="#ffffff" stroke-width="4" paint-order="stroke">南侧站</text>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="1;0;0" keyTimes="0.00000000;0.08631974;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<path d="M287,269 L287.208208,164.877904" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
+<circle cx="287.208208" cy="164.877904" r="8.8" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="287.208208" cy="164.877904" r="5.2" fill="#b72a26" stroke="none" stroke-width="1.5" />
+<path d="M287,269 L287.208208,373.122096" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
+<circle cx="287.208208" cy="373.122096" r="8.8" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="287.208208" cy="373.122096" r="5.2" fill="#b72a26" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.08631974;0.25000000;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<path d="M287,269 L287.208208,164.877904" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
+<circle cx="287.208208" cy="164.877904" r="8.8" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="287.208208" cy="164.877904" r="5.2" fill="#b72a26" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.25000000;0.49979137;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<path d="M287,269 L287.208208,164.877904" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
+<circle cx="287.208208" cy="164.877904" r="8.8" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="287.208208" cy="164.877904" r="5.2" fill="#b72a26" stroke="none" stroke-width="1.5" />
+<path d="M287,269 L108.570112,269.0" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
+<circle cx="108.570112" cy="269.0" r="8.8" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="108.570112" cy="269.0" r="5.2" fill="#b72a26" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.49979137;0.58631974;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<path d="M287,269 L108.570112,269.0" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
+<circle cx="108.570112" cy="269.0" r="8.8" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="108.570112" cy="269.0" r="5.2" fill="#b72a26" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.58631974;0.83611111;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<path d="M287,269 L108.570112,269.0" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
+<circle cx="108.570112" cy="269.0" r="8.8" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="108.570112" cy="269.0" r="5.2" fill="#b72a26" stroke="none" stroke-width="1.5" />
+<path d="M287,269 L287.208208,373.122096" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
+<circle cx="287.208208" cy="373.122096" r="8.8" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="287.208208" cy="373.122096" r="5.2" fill="#b72a26" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.83611111;0.99979137;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<path d="M287,269 L287.208208,373.122096" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
+<circle cx="287.208208" cy="373.122096" r="8.8" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="287.208208" cy="373.122096" r="5.2" fill="#b72a26" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="1">
+<animate attributeName="opacity" dur="18s" values="0;1;1" keyTimes="0.00000000;0.99979137;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<path d="M287,269 L287.208208,164.877904" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
+<circle cx="287.208208" cy="164.877904" r="8.8" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="287.208208" cy="164.877904" r="5.2" fill="#b72a26" stroke="none" stroke-width="1.5" />
+<path d="M287,269 L287.208208,373.122096" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
+<circle cx="287.208208" cy="373.122096" r="8.8" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="287.208208" cy="373.122096" r="5.2" fill="#b72a26" stroke="none" stroke-width="1.5" />
+</g>
+<circle cx="287" cy="269" r="6.7" fill="#172734" stroke="#ffffff" stroke-width="1.5" />
+<text x="302" y="255" font-size="22" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start" font-style="italic" stroke="#ffffff" stroke-width="4" paint-order="stroke">G</text>
+<path d="M38,521 L142.0,521" stroke="#172734" stroke-width="1.7" />
+<path d="M38,516 L38,524" stroke="#172734" stroke-width="1.7" />
+<path d="M142.0,516 L142.0,524" stroke="#172734" stroke-width="1.7" />
+<text x="90.0" y="510" font-size="17" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle">500 m</text>
+<rect x="184" y="515" width="20" height="14" fill="#bed9e2" stroke="#285974" stroke-width="1" />
+<text x="215" y="529" font-size="17" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">发射侧</text>
+<circle cx="367" cy="523" r="6" fill="#b72a26" stroke="none" stroke-width="1.5" />
+<text x="383" y="529" font-size="17" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">接收站</text>
+</g>
+<g id="info" transform="translate(626 0)">
+<g id="caption">
+<path d="M0,51 L32,51" stroke="#b72a26" stroke-width="3" />
+<text x="45" y="57" font-size="16" fill="#b72a26" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" letter-spacing="1.5">问题四    /    DIRECTIONAL</text>
+<text x="0" y="111" font-size="36" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start" font-weight="700">定向源的接收范围</text>
+</g>
+<path d="M0,242 L451,242" stroke="#ccd6dc" stroke-width="1" />
+<path d="M0,386 L451,386" stroke="#ccd6dc" stroke-width="1" />
+<text x="70" y="321" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">北侧站</text>
+<text x="70" y="357" font-size="21" fill="#354b5c" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle">500.59 m</text>
+<text x="226" y="321" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">西侧站</text>
+<text x="226" y="357" font-size="21" fill="#354b5c" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle">857.84 m</text>
+<text x="382" y="321" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">南侧站</text>
+<text x="382" y="357" font-size="21" fill="#354b5c" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle">500.59 m</text>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="1;0;0" keyTimes="0.00000000;0.08631974;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">2</text>
+<text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
+<circle cx="70" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
+<circle cx="226" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
+<circle cx="382" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
+</g>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.08631974;0.25000000;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">1</text>
+<text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
+<circle cx="70" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
+<circle cx="226" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
+<circle cx="382" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
+</g>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.25000000;0.49979137;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">2</text>
+<text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
+<circle cx="70" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
+<circle cx="226" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
+<circle cx="382" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
+</g>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.49979137;0.58631974;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">1</text>
+<text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
+<circle cx="70" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
+<circle cx="226" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
+<circle cx="382" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
+</g>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.58631974;0.83611111;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">2</text>
+<text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
+<circle cx="70" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
+<circle cx="226" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
+<circle cx="382" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
+</g>
+<g opacity="0">
+<animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.83611111;0.99979137;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">1</text>
+<text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
+<circle cx="70" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
+<circle cx="226" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
+<circle cx="382" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
+</g>
+<g opacity="1">
+<animate attributeName="opacity" dur="18s" values="0;1;1" keyTimes="0.00000000;0.99979137;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">2</text>
+<text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
+<circle cx="70" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
+<circle cx="226" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
+<circle cx="382" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
+</g>
+<text x="229" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">最大方位空隙</text>
+<text x="229" y="218" font-size="44" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">179.7709</text>
+<text x="404.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">°</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600">发射方向连续旋转</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">蓝色半圆表示半径 1000 m 的发射范围。</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">此处任一朝向都至少覆盖一个检测点。</text>
+</g>
+</svg>

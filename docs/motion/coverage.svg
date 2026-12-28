@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="1120" height="548" viewBox="0 0 1120 548" role="img" aria-label="全向源七站巡测" data-duration="14.4" data-cues="0 1.7 3.4 5.1 6.8 8.5 10.2" data-labels="圆心站|第一站|第二站|第三站|第四站|第五站|第六站" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+     width="1120" height="548" viewBox="0 0 1120 548" role="img" aria-label="全向源七站巡测" data-title-en="Seven-station coverage" data-duration="14.4" data-cues="0 1.7 3.4 5.1 6.8 8.5 10.2" data-labels="圆心站|第一站|第二站|第三站|第四站|第五站|第六站" data-labels-en="Center|S1|S2|S3|S4|S5|S6" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
 <defs>
 <clipPath id="coverage0">
 <circle cx="289" cy="270" r="221.4" fill="#172734" stroke="none" stroke-width="1.5" />
@@ -200,23 +200,23 @@
 <g id="info" transform="translate(626 0)">
 <g id="caption">
 <path d="M0,51 L32,51" stroke="#b72a26" stroke-width="3" />
-<text x="45" y="57" font-size="16" fill="#b72a26" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" letter-spacing="1.5">问题三    /    COVERAGE</text>
-<text x="0" y="111" font-size="36" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start" font-weight="700">全向源七站巡测</text>
+<text x="45" y="57" font-size="16" fill="#b72a26" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" letter-spacing="1.5" data-en="PROBLEM 3    /    COVERAGE">问题三    /    COVERAGE</text>
+<text x="0" y="111" font-size="36" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start" font-weight="700" data-en="Seven-station coverage">全向源七站巡测</text>
 </g>
 <path d="M0,242 L451,242" stroke="#ccd6dc" stroke-width="1" />
 <path d="M0,386 L451,386" stroke="#ccd6dc" stroke-width="1" />
-<text x="0" y="277" font-size="17" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">各站累计覆盖率</text>
+<text x="0" y="277" font-size="17" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Cumulative coverage by station">各站累计覆盖率</text>
 <g opacity="0" id="state-0">
 <animate attributeName="opacity" dur="14.4s" values="1;0;0" keyTimes="0.00000000;0.11805556;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已覆盖面积占比</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">已覆盖面积占比</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">30.86</text>
 <text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
-<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已测站点</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">已测站点</text>
 <text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">1</text>
 <text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
-<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600">圆心站 S0</text>
-<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">按最小有效接收半径 1000 m 计算，</text>
-<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">首站覆盖目标圆域中心的圆形区域。</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="Center station S0">圆心站 S0</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="With a minimum range of 1000 m, S0 covers">按最小有效接收半径 1000 m 计算，</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="the central disk of the search area.">首站覆盖目标圆域中心的圆形区域。</text>
 </g>
 <rect x="16" y="294" width="32" height="54" fill="#ecf0f2" />
 <rect x="16" y="331.33333333333337" width="32" height="16.666666666666654" fill="#285974" />
@@ -228,15 +228,15 @@
 <rect x="5" y="284" width="54" height="94" fill="transparent" data-seek="0" />
 <g opacity="0" id="state-1">
 <animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.11805556;0.23611111;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已覆盖面积占比</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">已覆盖面积占比</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">47.28</text>
 <text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
-<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已测站点</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">已测站点</text>
 <text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">2</text>
 <text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
-<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600">外圈站 S1    新增 16.41 个百分点</text>
-<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">浅蓝色为已测各站接收圆盘的并集，</text>
-<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">重叠部分只计一次，圆域外面积不计入。</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="S1 adds 16.41 percentage points">外圈站 S1    新增 16.41 个百分点</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Blue shows coverage inside the search area.">浅蓝色为已测各站接收圆盘的并集，</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Overlapping regions count only once.">重叠部分只计一次，圆域外面积不计入。</text>
 </g>
 <rect x="80" y="294" width="32" height="54" fill="#ecf0f2" />
 <rect x="80" y="322.4692665663873" width="32" height="25.530733433612664" fill="#285974">
@@ -250,15 +250,15 @@
 <rect x="69" y="284" width="54" height="94" fill="transparent" data-seek="1" />
 <g opacity="0" id="state-2">
 <animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.23611111;0.35416667;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已覆盖面积占比</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">已覆盖面积占比</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">58.80</text>
 <text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
-<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已测站点</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">已测站点</text>
 <text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">3</text>
 <text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
-<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600">外圈站 S2    新增 11.52 个百分点</text>
-<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">浅蓝色为已测各站接收圆盘的并集，</text>
-<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">重叠部分只计一次，圆域外面积不计入。</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="S2 adds 11.52 percentage points">外圈站 S2    新增 11.52 个百分点</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Blue shows coverage inside the search area.">浅蓝色为已测各站接收圆盘的并集，</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Overlapping regions count only once.">重叠部分只计一次，圆域外面积不计入。</text>
 </g>
 <rect x="144" y="294" width="32" height="54" fill="#ecf0f2" />
 <rect x="144" y="316.2470443443414" width="32" height="31.752955655658567" fill="#285974">
@@ -272,15 +272,15 @@
 <rect x="133" y="284" width="54" height="94" fill="transparent" data-seek="2" />
 <g opacity="0" id="state-3">
 <animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.35416667;0.47222222;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已覆盖面积占比</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">已覆盖面积占比</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">70.32</text>
 <text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
-<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已测站点</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">已测站点</text>
 <text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">4</text>
 <text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
-<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600">外圈站 S3    新增 11.52 个百分点</text>
-<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">浅蓝色为已测各站接收圆盘的并集，</text>
-<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">重叠部分只计一次，圆域外面积不计入。</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="S3 adds 11.52 percentage points">外圈站 S3    新增 11.52 个百分点</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Blue shows coverage inside the search area.">浅蓝色为已测各站接收圆盘的并集，</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Overlapping regions count only once.">重叠部分只计一次，圆域外面积不计入。</text>
 </g>
 <rect x="208" y="294" width="32" height="54" fill="#ecf0f2" />
 <rect x="208" y="310.0248221225047" width="32" height="37.97517787749532" fill="#285974">
@@ -294,15 +294,15 @@
 <rect x="197" y="284" width="54" height="94" fill="transparent" data-seek="3" />
 <g opacity="0" id="state-4">
 <animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.47222222;0.59027778;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已覆盖面积占比</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">已覆盖面积占比</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">81.85</text>
 <text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
-<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已测站点</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">已测站点</text>
 <text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">5</text>
 <text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
-<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600">外圈站 S4    新增 11.52 个百分点</text>
-<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">浅蓝色为已测各站接收圆盘的并集，</text>
-<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">重叠部分只计一次，圆域外面积不计入。</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="S4 adds 11.52 percentage points">外圈站 S4    新增 11.52 个百分点</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Blue shows coverage inside the search area.">浅蓝色为已测各站接收圆盘的并集，</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Overlapping regions count only once.">重叠部分只计一次，圆域外面积不计入。</text>
 </g>
 <rect x="272" y="294" width="32" height="54" fill="#ecf0f2" />
 <rect x="272" y="303.8025998997208" width="32" height="44.19740010027922" fill="#285974">
@@ -316,15 +316,15 @@
 <rect x="261" y="284" width="54" height="94" fill="transparent" data-seek="4" />
 <g opacity="0" id="state-5">
 <animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.59027778;0.70833333;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已覆盖面积占比</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">已覆盖面积占比</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">93.37</text>
 <text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
-<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已测站点</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">已测站点</text>
 <text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">6</text>
 <text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
-<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600">外圈站 S5    新增 11.52 个百分点</text>
-<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">浅蓝色为已测各站接收圆盘的并集，</text>
-<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">重叠部分只计一次，圆域外面积不计入。</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="S5 adds 11.52 percentage points">外圈站 S5    新增 11.52 个百分点</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Blue shows coverage inside the search area.">浅蓝色为已测各站接收圆盘的并集，</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Overlapping regions count only once.">重叠部分只计一次，圆域外面积不计入。</text>
 </g>
 <rect x="336" y="294" width="32" height="54" fill="#ecf0f2" />
 <rect x="336" y="297.58037767767473" width="32" height="50.41962232232527" fill="#285974">
@@ -338,15 +338,15 @@
 <rect x="325" y="284" width="54" height="94" fill="transparent" data-seek="5" />
 <g opacity="1" id="state-6">
 <animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.70833333;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已覆盖面积占比</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">已覆盖面积占比</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">100.00</text>
 <text x="142.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
-<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">已测站点</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">已测站点</text>
 <text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">7</text>
 <text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
-<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600">全域覆盖</text>
-<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">最不利位置 G 距最近一站 968.902 m，</text>
-<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">仍小于全向源的最小有效接收半径。</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="Full coverage">全域覆盖</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="At G, the nearest station is 968.902 m away,">最不利位置 G 距最近一站 968.902 m，</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="within range even in the worst case.">仍小于全向源的最小有效接收半径。</text>
 </g>
 <rect x="400" y="294" width="32" height="54" fill="#ecf0f2" />
 <rect x="400" y="294.0000000000001" width="32" height="53.99999999999986" fill="#285974">

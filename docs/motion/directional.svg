@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="1120" height="548" viewBox="0 0 1120 548" role="img" aria-label="定向源的接收范围" data-duration="18" data-cues="0 4.5 9 13.5" data-labels="向东|向北|向西|向南" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+     width="1120" height="548" viewBox="0 0 1120 548" role="img" aria-label="定向源的接收范围" data-title-en="Directional coverage" data-duration="18" data-cues="0 4.5 9 13.5" data-labels="向东|向北|向西|向南" data-labels-en="East|North|West|South" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
 <defs>
 <clipPath id="directional0">
 <rect x="23" y="40" width="530" height="456" fill="#172734" />
@@ -14,13 +14,13 @@
 <g clip-path="url(#directional0)">
 <circle cx="-87.39999999999998" cy="269" r="374.4" fill="#f5f7f8" stroke="#586d78" stroke-width="1.3" stroke-dasharray="5 5" />
 </g>
-<text x="26" y="27" font-size="17" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">目标圆域东端    /    局部</text>
+<text x="26" y="27" font-size="17" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Eastern boundary · Detail">目标圆域东端    /    局部</text>
 <text x="541" y="27" font-size="19" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="end">G (1800, 0)</text>
 <circle cx="287" cy="269" r="208.0" fill="none" stroke="#ccd6dc" stroke-width="1.4" />
-<text x="519.0" y="275.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">东</text>
-<text x="287.0" y="43.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">北</text>
-<text x="55.0" y="275.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">西</text>
-<text x="286.99999999999994" y="507.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">南</text>
+<text x="519.0" y="275.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle" data-en="E">东</text>
+<text x="287.0" y="43.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle" data-en="N">北</text>
+<text x="55.0" y="275.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle" data-en="W">西</text>
+<text x="286.99999999999994" y="507.0" font-size="16" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle" data-en="S">南</text>
 <path d="M495.0,269.0 L505.0,269.0" stroke="#586d78" stroke-width="1" />
 <path d="M494.2084972030831,250.8716055084871 L498.19327599545005,250.52298253749646" stroke="#586d78" stroke-width="1" />
 <path d="M491.8400126265393,232.8811790452785 L495.7792436385881,232.18658633461078" stroke="#586d78" stroke-width="1" />
@@ -101,13 +101,13 @@
 </g>
 <path d="M287,269 L287.208208,164.877904" stroke="#354b5c" stroke-width="1.1" stroke-dasharray="4 5" />
 <circle cx="287.208208" cy="164.877904" r="7" fill="#ffffff" stroke="#172734" stroke-width="1.7" />
-<text x="306" y="151" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" stroke="#ffffff" stroke-width="4" paint-order="stroke">北侧站</text>
+<text x="306" y="151" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" stroke="#ffffff" stroke-width="4" paint-order="stroke" data-en="North station">北侧站</text>
 <path d="M287,269 L108.570112,269.0" stroke="#354b5c" stroke-width="1.1" stroke-dasharray="4 5" />
 <circle cx="108.570112" cy="269.0" r="7" fill="#ffffff" stroke="#172734" stroke-width="1.7" />
-<text x="124" y="247" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" stroke="#ffffff" stroke-width="4" paint-order="stroke">西侧站</text>
+<text x="124" y="247" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" stroke="#ffffff" stroke-width="4" paint-order="stroke" data-en="West station">西侧站</text>
 <path d="M287,269 L287.208208,373.122096" stroke="#354b5c" stroke-width="1.1" stroke-dasharray="4 5" />
 <circle cx="287.208208" cy="373.122096" r="7" fill="#ffffff" stroke="#172734" stroke-width="1.7" />
-<text x="306" y="398" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" stroke="#ffffff" stroke-width="4" paint-order="stroke">南侧站</text>
+<text x="306" y="398" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" stroke="#ffffff" stroke-width="4" paint-order="stroke" data-en="South station">南侧站</text>
 <g opacity="0">
 <animate attributeName="opacity" dur="18s" values="1;0;0" keyTimes="0.00000000;0.08631974;1.00000000" repeatCount="indefinite" calcMode="discrete" />
 <path d="M287,269 L287.208208,164.877904" stroke="#b72a26" stroke-width="2.1" stroke-dasharray="6 5" />
@@ -169,27 +169,27 @@
 <path d="M142.0,516 L142.0,524" stroke="#172734" stroke-width="1.7" />
 <text x="90.0" y="510" font-size="17" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle">500 m</text>
 <rect x="184" y="515" width="20" height="14" fill="#bed9e2" stroke="#285974" stroke-width="1" />
-<text x="215" y="529" font-size="17" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">发射侧</text>
+<text x="215" y="529" font-size="17" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Emission sector">发射侧</text>
 <circle cx="367" cy="523" r="6" fill="#b72a26" stroke="none" stroke-width="1.5" />
-<text x="383" y="529" font-size="17" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">接收站</text>
+<text x="383" y="529" font-size="17" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Receiving station">接收站</text>
 </g>
 <g id="info" transform="translate(626 0)">
 <g id="caption">
 <path d="M0,51 L32,51" stroke="#b72a26" stroke-width="3" />
-<text x="45" y="57" font-size="16" fill="#b72a26" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" letter-spacing="1.5">问题四    /    DIRECTIONAL</text>
-<text x="0" y="111" font-size="36" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start" font-weight="700">定向源的接收范围</text>
+<text x="45" y="57" font-size="16" fill="#b72a26" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" letter-spacing="1.5" data-en="PROBLEM 4    /    DIRECTIONAL">问题四    /    DIRECTIONAL</text>
+<text x="0" y="111" font-size="36" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start" font-weight="700" data-en="Directional coverage">定向源的接收范围</text>
 </g>
 <path d="M0,242 L451,242" stroke="#ccd6dc" stroke-width="1" />
 <path d="M0,386 L451,386" stroke="#ccd6dc" stroke-width="1" />
-<text x="70" y="321" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">北侧站</text>
+<text x="70" y="321" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle" data-en="North station">北侧站</text>
 <text x="70" y="357" font-size="21" fill="#354b5c" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle">500.59 m</text>
-<text x="226" y="321" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">西侧站</text>
+<text x="226" y="321" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle" data-en="West station">西侧站</text>
 <text x="226" y="357" font-size="21" fill="#354b5c" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle">857.84 m</text>
-<text x="382" y="321" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">南侧站</text>
+<text x="382" y="321" font-size="18" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle" data-en="South station">南侧站</text>
 <text x="382" y="357" font-size="21" fill="#354b5c" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle">500.59 m</text>
 <g opacity="0">
 <animate attributeName="opacity" dur="18s" values="1;0;0" keyTimes="0.00000000;0.08631974;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Receiving stations">当前接收站数</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">2</text>
 <text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
 <circle cx="70" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
@@ -198,7 +198,7 @@
 </g>
 <g opacity="0">
 <animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.08631974;0.25000000;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Receiving stations">当前接收站数</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">1</text>
 <text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
 <circle cx="70" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
@@ -207,7 +207,7 @@
 </g>
 <g opacity="0">
 <animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.25000000;0.49979137;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Receiving stations">当前接收站数</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">2</text>
 <text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
 <circle cx="70" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
@@ -216,7 +216,7 @@
 </g>
 <g opacity="0">
 <animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.49979137;0.58631974;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Receiving stations">当前接收站数</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">1</text>
 <text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
 <circle cx="70" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
@@ -225,7 +225,7 @@
 </g>
 <g opacity="0">
 <animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.58631974;0.83611111;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Receiving stations">当前接收站数</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">2</text>
 <text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
 <circle cx="70" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
@@ -234,7 +234,7 @@
 </g>
 <g opacity="0">
 <animate attributeName="opacity" dur="18s" values="0;1;0;0" keyTimes="0.00000000;0.83611111;0.99979137;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Receiving stations">当前接收站数</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">1</text>
 <text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
 <circle cx="70" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
@@ -243,18 +243,18 @@
 </g>
 <g opacity="1">
 <animate attributeName="opacity" dur="18s" values="0;1;1" keyTimes="0.00000000;0.99979137;1.00000000" repeatCount="indefinite" calcMode="discrete" />
-<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">当前接收站数</text>
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Receiving stations">当前接收站数</text>
 <text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">2</text>
 <text x="34.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 3</text>
 <circle cx="70" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
 <circle cx="226" cy="283" r="6.4" fill="#ffffff" stroke="#586d78" stroke-width="1.8" />
 <circle cx="382" cy="283" r="6.4" fill="#b72a26" stroke="#b72a26" stroke-width="1.8" />
 </g>
-<text x="229" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">最大方位空隙</text>
+<text x="229" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Largest angular gap">最大方位空隙</text>
 <text x="229" y="218" font-size="44" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">179.7709</text>
 <text x="404.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">°</text>
-<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600">发射方向连续旋转</text>
-<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">蓝色半圆表示半径 1000 m 的发射范围。</text>
-<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start">此处任一朝向都至少覆盖一个检测点。</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="Rotating the emission sector">发射方向连续旋转</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="The blue semicircle has a radius of 1000 m.">蓝色半圆表示半径 1000 m 的发射范围。</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="At G, every heading reaches at least one station.">此处任一朝向都至少覆盖一个检测点。</text>
 </g>
 </svg>

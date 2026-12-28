@@ -31,6 +31,9 @@ def group(parent, **kw):
 
 
 def text(parent, x, y, label, size=20, color=INK, anchor="start", font=SANS, **kw):
+    # 图内的两种语言共用几何对象和时间轴。独立 SVG 默认显示中文。
+    if isinstance(label, tuple):
+        label, kw["data_en"] = label
     return add(parent, svg.Text(str(label), size, x, y, fill=color,
                                font_family=font, text_anchor=anchor, **kw))
 
@@ -74,10 +77,12 @@ class Scene:
         self.cues = cues
         if len(labels) != len(cues) or sorted(set(cues)) != cues or cues[-1] >= duration:
             raise ValueError("时间点和标签必须一一对应")
-        self.svg = svg.Drawing(1120, 548, role="img", aria_label=title, data_duration=duration,
-                               data_cues=" ".join(map(str, cues)), data_labels="|".join(labels),
+        zh_labels, en_labels = zip(*labels, strict=True)
+        self.svg = svg.Drawing(1120, 548, role="img", aria_label=title[0], data_title_en=title[1],
+                               data_duration=duration, data_cues=" ".join(map(str, cues)),
+                               data_labels="|".join(zh_labels), data_labels_en="|".join(en_labels),
                                font_family=SANS, id_prefix=key)
-        add(self.svg, svg.Title(title))
+        add(self.svg, svg.Title(title[0]))
         box(self.svg, 0, 0, 1120, 548, WHITE, id="paper")
         line(self.svg, (584, 36), (584, 512), RULE, 1.2, id="divide")
         self.map = group(self.svg, id="plot")
@@ -85,7 +90,9 @@ class Scene:
         self.panel = group(self.svg, id="info", transform="translate(626 0)")
         header = group(self.panel, id="caption")
         line(header, (0, 51), (32, 51), RED, 3)
-        text(header, 45, 57, f"问题{num}    /    {key.upper()}", 16, RED, font_weight=600,
+        part = "一二三四".index(num) + 1
+        text(header, 45, 57, (f"问题{num}    /    {key.upper()}", f"PROBLEM {part}    /    {key.upper()}"),
+             16, RED, font_weight=600,
              letter_spacing=1.5)
         text(header, 0, 111, title, 36, INK, font=SERIF, font_weight=700)
         line(self.panel, (0, 242), (451, 242), RULE, 1)
@@ -181,8 +188,9 @@ def coverage_data():
 def coverage():
     stations, fractions = coverage_data()
     starts = [0, 1.7, 3.4, 5.1, 6.8, 8.5, 10.2]
-    scene = Scene("coverage", "三", "全向源七站巡测", 14.4, starts,
-                  ["圆心站", "第一站", "第二站", "第三站", "第四站", "第五站", "第六站"])
+    scene = Scene("coverage", "三", ("全向源七站巡测", "Seven-station coverage"), 14.4, starts,
+                  [("圆心站", "Center"), ("第一站", "S1"), ("第二站", "S2"), ("第三站", "S3"),
+                   ("第四站", "S4"), ("第五站", "S5"), ("第六站", "S6")])
     chart, panel = scene.map, scene.panel
     origin, scale = (289, 270), .123
     locations = [(289+x*scale, 270-y*scale) for x, y in stations]
@@ -234,21 +242,28 @@ def coverage():
     dot(last, g, 5.6, WHITE, RED, 2.6)
     text(last, g[0]+12, g[1]-9, "G", 23, RED, font=NUM, font_style="italic")
     text(chart, 545, 515, "R = 1800 m", 19, SOFT, "end", NUM)
-    text(panel, 0, 277, "各站累计覆盖率", 17, SOFT)
+    text(panel, 0, 277, ("各站累计覆盖率", "Cumulative coverage by station"), 17, SOFT)
     for i, (start, pct) in enumerate(zip(starts, fractions)):
         end = starts[i+1] if i < 6 else scene.duration
         state = scene.phase(panel, start, end, name=f"state-{i}")
-        scene.metric(state, 0, "已覆盖面积占比", f"{pct:.2f}", "%", RED)
-        scene.metric(state, 256, "已测站点", i+1, "/ 7")
+        scene.metric(state, 0, ("已覆盖面积占比", "Area covered"), f"{pct:.2f}", "%", RED)
+        scene.metric(state, 256, ("已测站点", "Stations visited"), i+1, "/ 7")
         if i == 0:
-            scene.annotation(state, "圆心站 S0", "按最小有效接收半径 1000 m 计算，",
-                             "首站覆盖目标圆域中心的圆形区域。")
+            scene.annotation(state, ("圆心站 S0", "Center station S0"),
+                             ("按最小有效接收半径 1000 m 计算，", "With a minimum range of 1000 m, S0 covers"),
+                             ("首站覆盖目标圆域中心的圆形区域。", "the central disk of the search area."))
         elif i < 6:
-            scene.annotation(state, f"外圈站 S{i}    新增 {pct-fractions[i-1]:.2f} 个百分点",
-                             "浅蓝色为已测各站接收圆盘的并集，", "重叠部分只计一次，圆域外面积不计入。")
+            gain = pct-fractions[i-1]
+            scene.annotation(state, (f"外圈站 S{i}    新增 {gain:.2f} 个百分点",
+                                     f"S{i} adds {gain:.2f} percentage points"),
+                             ("浅蓝色为已测各站接收圆盘的并集，", "Blue shows coverage inside the search area."),
+                             ("重叠部分只计一次，圆域外面积不计入。", "Overlapping regions count only once."))
         else:
-            scene.annotation(state, "全域覆盖", f"最不利位置 G 距最近一站 {seven_station_bound():.3f} m，",
-                             "仍小于全向源的最小有效接收半径。")
+            bound = seven_station_bound()
+            scene.annotation(state, ("全域覆盖", "Full coverage"),
+                             (f"最不利位置 G 距最近一站 {bound:.3f} m，",
+                              f"At G, the nearest station is {bound:.3f} m away,"),
+                             ("仍小于全向源的最小有效接收半径。", "within range even in the worst case."))
         x = 32+i*64
         box(panel, x-16, 294, 32, 54, "#ecf0f2")
         bar = box(panel, x-16, 348-54*pct/100, 32, 54*pct/100, BLUE)
@@ -265,8 +280,9 @@ def localization():
     # 固定视窗仅用来裁剪显示区域。所有距离均由完整多边形计算。
     times = [0, 2.25, 4.65, 7.7, 11.2, 13.6]
     states = [(1, False), (2, False), (3, True), (3, False), (4, False), (5, False)]
-    scene = Scene("localization", "一", "交会定位与光学覆盖", 17.5, times,
-                  ["第一次", "第二次", "最长边中点", "最小覆盖圆", "第四次", "第五次"])
+    scene = Scene("localization", "一", ("交会定位与光学覆盖", "Bearing triangulation"), 17.5, times,
+                  [("第一次", "Bearing 1"), ("第二次", "Bearing 2"), ("最长边中点", "Midpoint"),
+                   ("最小覆盖圆", "Enclosing circle"), ("第四次", "Bearing 4"), ("第五次", "Bearing 5")])
     chart, panel = scene.map, scene.panel
     scale = 4.52
 
@@ -275,7 +291,7 @@ def localization():
 
     frame = [(240, 145), (340, 145), (340, 245), (240, 245)]
     visible = Polygon(frame)
-    text(chart, 68, 27, "案例 C    /    定位区域局部放大", 17, DARK)
+    text(chart, 68, 27, ("案例 C    /    定位区域局部放大", "Case C    /    Feasible region, enlarged"), 17, DARK)
     text(chart, 520, 27, "ε = ±1°", 19, INK, "end", NUM)
     box(chart, 68, 41, 452, 452, "#fafbfb")
     for v in range(240, 341, 10):
@@ -341,29 +357,40 @@ def localization():
             dot(lens, p, 5.6, WHITE, RED, 2.4)
             text(step, p[0]-13, p[1]+18, "M" if use_midpoint else "Q", 21, INK,
                  "middle", NUM, font_style="italic", paint_order="stroke", stroke=WHITE, stroke_width=3)
-            label = "最长边中点 M" if use_midpoint else "最小覆盖圆圆心 Q"
+            label = ("最长边中点 M", "Longest edge midpoint M") if use_midpoint else (
+                "最小覆盖圆圆心 Q", "Enclosing circle center Q")
             box(step, 80, 53, 422, 32, WHITE, fill_opacity=.94)
             text(step, 91, 76, label, 17, DARK)
             line(step, (330, 70), (361, 70), RED, 2, stroke_dasharray="6 4")
-            text(step, 370, 76, "20 m 探测范围", 17, DARK)
+            text(step, 370, 76, ("20 m 探测范围", "20 m range"), 17, DARK)
         else:
-            text(step, 94, 80, "首次测量的 ±1° 可行带", 18, BLUE)
+            text(step, 94, 80, ("首次测量的 ±1° 可行带", "First bearing with ±1° uncertainty"), 18, BLUE)
         if k == 1:
-            scene.annotation(state, "第一次测向", "浅蓝色为测向误差允许的区域。", "图中仅显示局部，距离按完整区域计算。")
+            scene.annotation(state, ("第一次测向", "Bearing 1"),
+                             ("浅蓝色为测向误差允许的区域。", "Blue marks the feasible region, shown in part."),
+                             ("图中仅显示局部，距离按完整区域计算。", "Distances use the entire region."))
         elif k == 2:
-            scene.annotation(state, "第二次测向", "两次测量确定一个四边形。", "最小覆盖半径仍大于 20 m，需补测。")
+            scene.annotation(state, ("第二次测向", "Bearing 2"),
+                             ("两次测量确定一个四边形。", "The two bearings define a quadrilateral."),
+                             ("最小覆盖半径仍大于 20 m，需补测。", "The minimum enclosing radius exceeds 20 m."))
         elif use_midpoint:
-            scene.annotation(state, "第三次测向 · 最长边中点", "区域直径已小于 40 m，但中点 M 至", "最远顶点仍超过 20 m，无法保证覆盖。")
+            scene.annotation(state, ("第三次测向 · 最长边中点", "Bearing 3 · Longest edge midpoint"),
+                             ("区域直径已小于 40 m，但中点 M 至", "The diameter is below 40 m, but one vertex"),
+                             ("最远顶点仍超过 20 m，无法保证覆盖。", "is still more than 20 m from midpoint M."))
         elif k == 3:
-            scene.annotation(state, "第三次测向 · 最小覆盖圆", "保持观测数据不变，将清除点改为 Q。", "三个顶点均落入 20 m 探测范围。")
+            scene.annotation(state, ("第三次测向 · 最小覆盖圆", "Bearing 3 · Smallest enclosing circle"),
+                             ("保持观测数据不变，将清除点改为 Q。", "Move to Q using the same three bearings."),
+                             ("三个顶点均落入 20 m 探测范围。", "All three vertices are now within 20 m."))
         else:
-            scene.annotation(state, f"第{['四','五'][k-4]}次测向 · 误差分析",
-                             "追加观测用于比较定位精度。", "本例第三次测向后已满足光学定位条件。")
-        scene.metric(state, 0, "区域直径", f"{diameter:.2f}", "m", size=45)
-        scene.metric(state, 246, "中点至最远顶点" if use_midpoint else "最小覆盖半径",
+            scene.annotation(state, (f"第{['四','五'][k-4]}次测向 · 误差分析", f"Bearing {k} · Position uncertainty"),
+                             ("追加观测用于比较定位精度。", "Extra bearings refine the location estimate."),
+                             ("本例第三次测向后已满足光学定位条件。", "Three bearings suffice for optical detection."))
+        scene.metric(state, 0, ("区域直径", "Region diameter"), f"{diameter:.2f}", "m", size=45)
+        scene.metric(state, 246, ("中点至最远顶点", "Farthest vertex from M") if use_midpoint
+                     else ("最小覆盖半径", "Min. enclosing radius"),
                      f"{distance:.2f}", "m", RED, 45)
     box(chart, 68, 41, 452, 452, "none", stroke=INK, stroke_width=1.25)
-    text(panel, 0, 271, "最小覆盖半径（对数刻度）", 17, SOFT)
+    text(panel, 0, 271, ("最小覆盖半径（对数刻度）", "Minimum enclosing radius (log scale)"), 17, SOFT)
     y = lambda v: 350 - 63*log10(v/10)/log10(160)
     line(panel, (12, y(20)), (438, y(20)), RED, 1.2, stroke_dasharray="5 4")
     text(panel, 450, y(20)-6, "20 m", 16, RED, "end", NUM)
@@ -380,15 +407,16 @@ def localization():
         next_time = times[[1,2,4,5][i]] if i < 4 else None
         dot(scene.phase(panel, times[idx], next_time), p, 7, RED, WHITE, 1.3)
         dot(panel, p, 19, "transparent", data_seek=idx)
-    text(panel, 448, 375, "次", 15, SOFT, "end")
+    text(panel, 448, 375, ("次", "Count"), 15, SOFT, "end")
     scene.save()
 
 
 def station():
     step, limit, _ = second_station()
     phases = [0, 3.6, 7.3, 10.65, 14.15]
-    scene = Scene("station", "二", "第二站的偏角约束", 17.6, phases,
-                  ["正向", "等分量", "临界偏角", "越界", "选定位置"])
+    scene = Scene("station", "二", ("第二站的偏角约束", "Second station placement"), 17.6, phases,
+                  [("正向", "Forward"), ("等分量", "Equal offsets"), ("临界偏角", "Limit"),
+                   ("越界", "Beyond limit"), ("选定位置", "Selected point")])
     chart, panel = scene.map, scene.panel
     base, scale = (204, 264), .167
     radius = RADIUS*scale
@@ -420,13 +448,13 @@ def station():
     text(chart, 385, 164, "P (500, 500)", 18, INK, font=NUM,
          stroke=WHITE, stroke_width=4, paint_order="stroke")
     text(chart, 178, 290, "S", 22, INK, font=NUM, font_style="italic")
-    text(chart, 38, 41, "三圆盘交集", 18, BLUE)
+    text(chart, 38, 41, ("三圆盘交集", "Intersection of three disks"), 18, BLUE)
     text(chart, 534, 49, "R = 1000 m", 20, SOFT, "end", NUM)
     scale_bar(chart, 46, 513, .5*radius, "500 m")
     box(chart, 228, 494, 19, 14, ICE, stroke=BLUE, stroke_width=1)
-    text(chart, 260, 508, "可选区域", 17, DARK)
+    text(chart, 260, 508, ("可选区域", "Feasible set"), 17, DARK)
     line(chart, (368, 501), (402, 501), RED, 2.2, stroke_dasharray="6 3")
-    text(chart, 414, 508, "定步长候选弧", 17, DARK)
+    text(chart, 414, 508, ("定步长候选弧", "Fixed-step arc"), 17, DARK)
     knots = [(0, 0), (1.4, 0), (3.6, 45), (5.7, 45), (7.3, limit),
              (9.25, limit), (10.65, 80), (12.45, 80), (14.15, 45), (17.6, 45)]
     scene.dial(base, knots, "φ")
@@ -436,9 +464,9 @@ def station():
     dot(vector, (base[0]+rr, base[1]), 5, RED)
     scene.animate(vector, "rotate", [(t, f"{-angle} {position(base)}") for t, angle in knots])
     dot(chart, base, 5, INK)
-    scene.metric(panel, 0, "直线步长", f"{step:.3f}", "m", size=44)
-    scene.metric(panel, 246, "允许偏角上限", f"{limit:.3f}", "°", RED, 44)
-    text(panel, 0, 280, "移动偏角 φ", 18, SOFT)
+    scene.metric(panel, 0, ("直线步长", "Step length"), f"{step:.3f}", "m", size=44)
+    scene.metric(panel, 246, ("允许偏角上限", "Max. offset angle"), f"{limit:.3f}", "°", RED, 44)
+    text(panel, 0, 280, ("移动偏角 φ", "Offset angle φ"), 18, SOFT)
 
     def along(angle):
         return 14 + angle/80*423
@@ -454,11 +482,21 @@ def station():
     dot(cursor, (0, 313.5), 9, RED, WHITE, 2)
     scene.animate(cursor, "translate", [(t, f"{along(a)} 0") for t, a in knots])
     for i, (heading, top, bottom) in enumerate([
-        ("固定步长，比较移动方向", "首站 S 测得示向沿 a 轴正向。", "移动偏角决定第二站能否保持接收。"),
-        ("等分量方案 · 45°", "前向、横向各偏移 500 m。", "第二站位于三个圆盘的公共区域内。"),
-        ("临界位置 · 68.295°", "在最不利的测向误差下，第二站到", "远端候选源的距离恰好为 1000 m。"),
-        ("超出保证接收的范围", "偏角为 80° 时，存在首站能接收、", "第二站无法接收的全向源位置。"),
-        ("选用 45° 偏角", "返回等分量点 P。两处正东候选源", "在第二站的方位角相差 27.35°。"),
+        (("固定步长，比较移动方向", "Fixed step, variable heading"),
+         ("首站 S 测得示向沿 a 轴正向。", "The bearing at S defines the positive a-axis."),
+         ("移动偏角决定第二站能否保持接收。", "The offset determines whether reception holds.")),
+        (("等分量方案 · 45°", "Equal offsets · 45°"),
+         ("前向、横向各偏移 500 m。", "Move 500 m forward and 500 m sideways."),
+         ("第二站位于三个圆盘的公共区域内。", "The new station lies inside all three disks.")),
+        (("临界位置 · 68.295°", "Limiting angle · 68.295°"),
+         ("在最不利的测向误差下，第二站到", "At the worst bearing error, the limiting source"),
+         ("远端候选源的距离恰好为 1000 m。", "is exactly 1000 m from the second station.")),
+        (("超出保证接收的范围", "Reception no longer guaranteed"),
+         ("偏角为 80° 时，存在首站能接收、", "At 80°, a source detected at the first station"),
+         ("第二站无法接收的全向源位置。", "may be out of range at the second.")),
+        (("选用 45° 偏角", "Selected angle · 45°"),
+         ("返回等分量点 P。两处正东候选源", "At P, the bearings to the two possible sources"),
+         ("在第二站的方位角相差 27.35°。", "due east of S differ by 27.35°.")),
     ]):
         end = phases[i+1] if i+1 < len(phases) else scene.duration
         g = scene.phase(panel, phases[i], end, name=f"state-{i}")
@@ -490,8 +528,8 @@ def directional_intervals(knots, bearings):
 
 
 def directional():
-    scene = Scene("directional", "四", "定向源的接收范围", 18, [0, 4.5, 9, 13.5],
-                  ["向东", "向北", "向西", "向南"])
+    scene = Scene("directional", "四", ("定向源的接收范围", "Directional coverage"), 18, [0, 4.5, 9, 13.5],
+                  [("向东", "East"), ("向北", "North"), ("向西", "West"), ("向南", "South")])
     chart, panel = scene.map, scene.panel
     source = (TARGET, 0)
     close = sorted((p for p in scan_points() if 0 < dist(p, source) <= RADIUS),
@@ -499,7 +537,7 @@ def directional():
     bearings = [degrees(atan2(y, x-TARGET)) % 360 for x, y in close]
     center, scale = (287, 269), .208
     locations = [(center[0]+(x-TARGET)*scale, center[1]-y*scale) for x, y in close]
-    names = ("北侧站", "西侧站", "南侧站")
+    names = (("北侧站", "North station"), ("西侧站", "West station"), ("南侧站", "South station"))
     knots = [(0, 0), (1.55, 0), (4.5, 90), (6.05, 90), (9, 180),
              (10.55, 180), (13.5, 270), (15.05, 270), (18, 360)]
     scene.dial(center, knots, "θ")
@@ -508,10 +546,10 @@ def directional():
     ground = group(chart, clip_path=clip)
     dot(ground, (center[0]-TARGET*scale, center[1]), TARGET*scale, "#f5f7f8", SOFT, 1.3,
         stroke_dasharray="5 5")
-    text(chart, 26, 27, "目标圆域东端    /    局部", 17, DARK)
+    text(chart, 26, 27, ("目标圆域东端    /    局部", "Eastern boundary · Detail"), 17, DARK)
     text(chart, 541, 27, "G (1800, 0)", 19, INK, "end", NUM)
     dot(chart, center, RADIUS*scale, "none", RULE, 1.4)
-    for angle, caption in [(0, "东"), (90, "北"), (180, "西"), (270, "南")]:
+    for angle, caption in [(0, ("东", "E")), (90, ("北", "N")), (180, ("西", "W")), (270, ("南", "S"))]:
         x, y = polar(center, 232, angle)
         text(chart, x, y+6, caption, 16, SOFT, "middle")
     for a in range(0, 360, 5):
@@ -535,7 +573,7 @@ def directional():
     for start, end, active in directional_intervals(knots, bearings):
         stations = scene.phase(chart, start, end)
         status = scene.phase(panel, start, end)
-        scene.metric(status, 0, "当前接收站数", sum(active), "/ 3", RED)
+        scene.metric(status, 0, ("当前接收站数", "Receiving stations"), sum(active), "/ 3", RED)
         for i, yes in enumerate(active):
             px = 70+156*i
             dot(status, (px, 283), 6.4, RED if yes else WHITE, RED if yes else SOFT, 1.8)
@@ -549,12 +587,14 @@ def directional():
          stroke=WHITE, stroke_width=4, paint_order="stroke")
     scale_bar(chart, 38, 521, 500*scale, "500 m")
     box(chart, 184, 515, 20, 14, "#bed9e2", stroke=BLUE, stroke_width=1)
-    text(chart, 215, 529, "发射侧", 17, DARK)
+    text(chart, 215, 529, ("发射侧", "Emission sector"), 17, DARK)
     dot(chart, (367, 523), 6, RED)
-    text(chart, 383, 529, "接收站", 17, DARK)
-    scene.metric(panel, 229, "最大方位空隙", f"{degrees(largest_gap(source,scan_points())):.4f}", "°", INK, 44)
-    scene.annotation(panel, "发射方向连续旋转", "蓝色半圆表示半径 1000 m 的发射范围。",
-                     "此处任一朝向都至少覆盖一个检测点。")
+    text(chart, 383, 529, ("接收站", "Receiving station"), 17, DARK)
+    scene.metric(panel, 229, ("最大方位空隙", "Largest angular gap"),
+                 f"{degrees(largest_gap(source,scan_points())):.4f}", "°", INK, 44)
+    scene.annotation(panel, ("发射方向连续旋转", "Rotating the emission sector"),
+                     ("蓝色半圆表示半径 1000 m 的发射范围。", "The blue semicircle has a radius of 1000 m."),
+                     ("此处任一朝向都至少覆盖一个检测点。", "At G, every heading reaches at least one station."))
     scene.save()
 
 

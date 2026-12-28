@@ -9,12 +9,27 @@ const clock = document.getElementById("clock");
 const steps = document.getElementById("steps");
 const readout = document.getElementById("readout");
 const full = document.getElementById("full");
+const languageButton = document.getElementById("language");
+const resources = document.getElementById("resources");
+const message = document.getElementById("error");
 const nav = Array.from(document.querySelectorAll("#chapters a"));
 const descriptions = {
-  coverage: "点击站点或柱形可查看该步覆盖率。路线用于演示单频道巡测，动画时长不计入模拟器耗时。",
-  localization: "点击折线上的测量点可查看定位区域。案例 C 采用 ±1° 误差界，第三次观测后比较两个清除位置。",
-  station: "在图中拖动红色指针调整偏角。步长固定为 707.107 m，偏角超过 68.295° 后无法保证仍能接收信号。",
-  directional: "在图中拖动红色指针调整发射朝向。干扰源位于 (1800, 0) m，21 个测站中有 3 个位于 1000 m 以内。"
+  coverage: [
+    "点击站点或柱形可查看该步覆盖率。路线用于演示单频道巡测，动画时长不计入模拟器耗时。",
+    "Select a station or bar to see cumulative coverage on one channel. Playback time is independent of the simulator clock."
+  ],
+  localization: [
+    "点击折线上的测量点可查看定位区域。案例 C 采用 ±1° 误差界，第三次观测后比较两个清除位置。",
+    "Select a point on the curve to inspect the feasible region. Case C uses a ±1° error bound and compares two positions after the third bearing."
+  ],
+  station: [
+    "在图中拖动红色指针调整偏角。步长固定为 707.107 m，偏角超过 68.295° 后无法保证仍能接收信号。",
+    "Drag the red pointer to adjust the heading. For a 707.107 m step, reception is guaranteed only up to an offset of 68.295°."
+  ],
+  directional: [
+    "在图中拖动红色指针调整发射朝向。干扰源位于 (1800, 0) m，21 个测站中有 3 个位于 1000 m 以内。",
+    "Drag the red pointer to rotate the emission sector. Three of the 21 stations lie within 1000 m of the source at (1800, 0) m."
+  ]
 };
 const narrow = matchMedia("(max-width: 700px)");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -22,6 +37,75 @@ let graphic, duration, cues, labels;
 let seconds = 0, current = -1, running = !reduced.matches, frameId, last;
 let requestNumber = 0;
 let dial, angleLabel, pointer, stationNotes, liveNote, selection;
+let chapterKey, translateScene;
+let language = languageFromUrl();
+const tr = (zh, en) => language === "en" ? en : zh;
+const translatePage = bindTranslations(document);
+const meta = document.querySelector('meta[name="description"]');
+const chineseDescription = meta.content;
+
+function languageFromUrl() {
+  const lang = new URL(location.href).searchParams.get("lang");
+  return /^en(?:-|$)/i.test(lang || "") ? "en" : "zh";
+}
+
+// 保留最初的中文节点，切换时无需重新下载 SVG 或重启动画。
+function bindTranslations(root) {
+  const bindings = [];
+  for (const [key, attr] of [["data-en", null], ["data-aria-en", "aria-label"], ["data-title-en", "title"]]) {
+    for (const el of root.querySelectorAll("[" + key + "]")) {
+      const zh = attr ? el.getAttribute(attr) : el.textContent;
+      const en = el.getAttribute(key);
+      bindings.push(() => {
+        if (attr) el.setAttribute(attr, tr(zh, en));
+        else el.textContent = tr(zh, en);
+      });
+    }
+  }
+  return () => bindings.forEach(render => render());
+}
+
+function labelControls() {
+  play.setAttribute("aria-label", running ? tr("暂停", "Pause") : tr("播放", "Play"));
+  full.setAttribute("aria-label", document.fullscreenElement ? tr("退出全屏", "Exit fullscreen") : tr("全屏", "Fullscreen"));
+}
+
+function labelScene() {
+  translateScene();
+  labels = tr(graphic.dataset.labels, graphic.dataset.labelsEn).split("|");
+  for (const [i, button] of Array.from(steps.children).entries()) button.textContent = labels[i];
+  document.getElementById("note").textContent = tr(...descriptions[chapterKey]);
+  selection = null;
+  draw(seconds);
+}
+
+function setLanguage(lang) {
+  language = lang;
+  document.documentElement.lang = tr("zh-CN", "en");
+  translatePage();
+  document.title = document.querySelector("h1").textContent + " · CUMCM 2026 B";
+  meta.content = tr(chineseDescription, "Explore bearing triangulation, station placement and radio coverage with four interactive animations.");
+  languageButton.lang = tr("en", "zh-CN");
+  languageButton.textContent = tr("EN", "中文");
+  languageButton.title = tr("Switch to English", "切换到中文");
+  languageButton.setAttribute("aria-label", languageButton.title);
+  message.textContent = tr("动画未能加载。请使用 HTTP 服务打开演示页并检查 SVG 文件。",
+                           "Could not load the animation. Serve the demo over HTTP and check the SVG files.");
+  labelControls();
+  if (graphic) labelScene();
+}
+
+languageButton.addEventListener("click", () => {
+  const url = new URL(location.href);
+  url.searchParams.set("lang", tr("en", "zh"));
+  history.replaceState(history.state, "", url);
+  setLanguage(languageFromUrl());
+});
+
+window.addEventListener("popstate", () => {
+  const lang = languageFromUrl();
+  if (lang !== language) setLanguage(lang);
+});
 
 function layout() {
   if (!graphic) return;
@@ -52,9 +136,13 @@ function stationFeedback(angle, activeIndex) {
   const dy = radius * Math.sin(epsilon);
   const far = Math.max(step, Math.hypot(dx, y-dy), Math.hypot(dx, y+dy));
   const [heading, distance, margin] = liveNote.querySelectorAll("text");
-  heading.textContent = far <= radius ? "位于三圆盘交集内" : "超出保证接收的范围";
-  distance.textContent = "第二站到三个圆心的最大距离为 " + far.toFixed(2) + " m。";
-  margin.textContent = (far<=radius ? "接收余量 " : "超出接收上限 ") + Math.abs(radius-far).toFixed(2) + " m。";
+  const inside = far <= radius;
+  heading.textContent = inside ? tr("位于三圆盘交集内", "Inside all three disks") :
+                                tr("超出保证接收的范围", "Reception no longer guaranteed");
+  distance.textContent = tr("第二站到三个圆心的最大距离为 ", "Distance to the farthest center: ") + far.toFixed(2) + tr(" m。", " m.");
+  const diff = Math.abs(radius-far).toFixed(2);
+  margin.textContent = inside ? tr("接收余量 " + diff + " m。", "Inside the limit by " + diff + " m.") :
+                               tr("超出接收上限 " + diff + " m。", "Outside the limit by " + diff + " m.");
 }
 
 function draw(t) {
@@ -81,7 +169,7 @@ function draw(t) {
     if (i === index) button.setAttribute("aria-current", "step");
     else button.removeAttribute("aria-current");
   }
-  readout.textContent = index < 0 ? (stationNotes ? "偏角调整" : "朝向调整") : labels[index];
+  readout.textContent = index < 0 ? (stationNotes ? tr("偏角调整", "Offset angle") : tr("朝向调整", "Source heading")) : labels[index];
   seek.setAttribute("aria-valuetext", readout.textContent);
 }
 
@@ -97,7 +185,7 @@ function setRunning(active) {
   cancelAnimationFrame(frameId);
   running = active;
   play.classList.toggle("running", running);
-  play.setAttribute("aria-label", running ? "暂停" : "播放");
+  labelControls();
   if (running && graphic) {
     last = performance.now();
     frameId = requestAnimationFrame(tick);
@@ -116,7 +204,7 @@ async function openChapter() {
   const chapter = location.hash.slice(1);
   const key = Object.hasOwn(descriptions, chapter) ? chapter : "coverage";
   stage.setAttribute("aria-busy", "true");
-  const response = await fetch("motion/" + key + ".svg");
+  const response = await fetch("motion/" + key + ".svg?v=bi1");
   if (!response.ok) throw new Error("SVG " + response.status);
   const xml = new DOMParser().parseFromString(await response.text(), "image/svg+xml");
   if (number !== requestNumber) return;
@@ -124,6 +212,9 @@ async function openChapter() {
     throw new Error("Invalid SVG");
   }
   graphic = document.importNode(xml.documentElement, true);
+  chapterKey = key;
+  const svgTitle = graphic.querySelector("title");
+  const titleZh = svgTitle.textContent;
   const plot = graphic.querySelector("#plot");
   dial = plot.dataset.dial ? JSON.parse(plot.dataset.dial) : null;
   angleLabel = graphic.querySelector("#angle");
@@ -140,39 +231,46 @@ async function openChapter() {
     liveNote.id = "comparison";
     graphic.querySelector("#info").append(liveNote);
   }
+  const translateLabels = bindTranslations(graphic);
+  translateScene = () => {
+    translateLabels();
+    graphic.setAttribute("lang", language);
+    svgTitle.textContent = tr(titleZh, graphic.dataset.titleEn);
+    graphic.setAttribute("aria-label", svgTitle.textContent);
+  };
   pointer = null;
   duration = Number(graphic.dataset.duration);
   cues = graphic.dataset.cues.split(" ").map(Number);
-  labels = graphic.dataset.labels.split("|");
+  if (!graphic.dataset.labelsEn || graphic.dataset.labelsEn.split("|").length !== cues.length) {
+    throw new Error("Missing English cue labels");
+  }
   seek.max = String(duration);
   current = -1;
   for (const a of nav) {
     if (a.hash === "#" + key) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
-  steps.replaceChildren(...labels.map((label, i) => {
+  steps.replaceChildren(...cues.map((_, i) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = label;
     b.addEventListener("click", () => jump(i));
     return b;
   }));
   stage.replaceChildren(graphic);
   graphic.pauseAnimations();
   layout();
-  document.getElementById("note").textContent = descriptions[key];
-  document.getElementById("error").hidden = true;
+  message.hidden = true;
   stage.setAttribute("aria-busy", "false");
   player.querySelector(".controls").hidden = false;
-  draw(running ? 0 : .6);
+  seconds = running ? 0 : .6;
+  labelScene();
   setRunning(running);
 }
 
 function loadChapter() {
   openChapter().catch(error => {
     setRunning(false);
-    const message = document.getElementById("error");
-    message.textContent = "动画未能加载。请使用 HTTP 服务打开演示页并检查 SVG 文件。";
+    graphic = null;
     message.hidden = false;
     player.querySelector(".controls").hidden = true;
     stage.replaceChildren();
@@ -231,7 +329,9 @@ stage.addEventListener("lostpointercapture", () => { pointer=null; });
 full.hidden = !document.fullscreenEnabled;
 full.addEventListener("click", () => document.fullscreenElement ? document.exitFullscreen() : player.requestFullscreen());
 document.addEventListener("fullscreenchange", () => {
-  full.setAttribute("aria-label", document.fullscreenElement ? "退出全屏" : "全屏");
+  if (document.fullscreenElement) full.before(languageButton);
+  else resources.append(languageButton);
+  labelControls();
   layout();
 });
 document.addEventListener("keydown", event => {
@@ -251,4 +351,5 @@ document.addEventListener("visibilitychange", () => {
 reduced.addEventListener("change", () => { if (reduced.matches) setRunning(false); });
 narrow.addEventListener("change", layout);
 window.addEventListener("hashchange", loadChapter);
+setLanguage(language);
 loadChapter();

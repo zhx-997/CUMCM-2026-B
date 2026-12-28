@@ -1,4 +1,5 @@
 import math
+import re
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree
@@ -20,6 +21,26 @@ def labels(node):
 
 
 class MotionTests(unittest.TestCase):
+    def test_bilingual_graphics(self):
+        han = re.compile(r"[\u3400-\u9fff]")
+        for name, count in CHAPTERS.items():
+            with self.subTest(name=name):
+                root = scene(name)
+                self.assertRegex(root.get("aria-label"), han)
+                self.assertTrue(root.get("data-title-en"))
+                self.assertNotRegex(root.get("data-title-en"), han)
+                english = root.get("data-labels-en").split("|")
+                self.assertEqual(len(english), count)
+                self.assertTrue(all(s.strip() and not han.search(s) for s in english))
+                for item in root.findall(".//{*}text"):
+                    if han.search(item.text or ""):
+                        translation = item.get("data-en")
+                        self.assertTrue(translation, (name, item.text))
+                        self.assertNotRegex(translation, han)
+        coverage = " ".join(el.get("data-en", "") for el in scene("coverage").iter())
+        self.assertIn(f"{seven_station_bound():.3f} m", coverage)
+        self.assertIn("16.41 percentage points", coverage)
+
     def test_independent_svg_timelines(self):
         for name, length in CHAPTERS.items():
             with self.subTest(name=name):
